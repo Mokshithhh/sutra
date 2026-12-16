@@ -1,0 +1,27 @@
+version: 2
+models:
+- name: bronze_orders
+  description: Raw daily order lines from the quick-commerce OMS, one parquet file per ingestion month. Contains deliberately
+    injected DQ issues.
+  columns:
+  - name: order_line_id
+    data_tests:
+    - not_null
+- name: bronze_inventory_snapshots
+  description: Raw end-of-day inventory snapshots for dark stores and warehouses.
+- name: bronze_purchase_orders
+  description: Raw purchase orders from warehouses to suppliers.
+- name: bronze_shipments
+  description: Raw supplier shipments with promised vs actual arrival dates.
+- name: bronze_stores
+  description: Dark-store master data.
+- name: bronze_skus
+  description: SKU master data (category, UoM, shelf life, price, cost).
+- name: bronze_suppliers
+  description: Supplier master data.
+- name: bronze_warehouses
+  description: Regional warehouse master data.
+- name: bronze_festival_calendar
+  description: Festival and regional-holiday calendar with city-level intensity and demand windows.
+- name: bronze_weather_daily
+  description: Daily weather by city (temperature, rainfall, humidity).

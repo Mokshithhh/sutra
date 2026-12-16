@@ -1,0 +1,20 @@
+# Copy to ~/.dbt/profiles.yml (or keep using dbt/profiles.yml) and set SUTRA_DBT_TARGET.
+# Snowflake: requires `pip install dbt-snowflake` and the raw tables loaded into
+# <SNOWFLAKE_DATABASE>.RAW (see docs/architecture.md, "Switching to Snowflake").
+sutra:
+  target: "{{ env_var('SUTRA_DBT_TARGET', 'duckdb') }}"
+  outputs:
+    duckdb:
+      type: duckdb
+      path: "{{ env_var('SUTRA_DUCKDB_PATH', '../data/sutra.duckdb') }}"
+      threads: 4
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"        # e.g. xy12345.ap-south-1
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'TRANSFORMER') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'COMPUTE_WH') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE', 'SUTRA') }}"
+      schema: "{{ env_var('SNOWFLAKE_SCHEMA', 'PUBLIC') }}"
+      threads: 8

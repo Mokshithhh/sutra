@@ -1,0 +1,207 @@
+version: 2
+models:
+- name: silver_stores
+  description: Typed dark-store master.
+  columns:
+  - name: store_id
+    data_tests:
+    - unique
+    - not_null
+  - name: city
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - Mumbai
+          - Delhi
+          - Bengaluru
+          - Chennai
+          - Kolkata
+          - Hyderabad
+  - name: warehouse_id
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('silver_warehouses')
+          field: warehouse_id
+- name: silver_skus
+  description: Typed SKU master.
+  columns:
+  - name: sku_id
+    data_tests:
+    - unique
+    - not_null
+  - name: uom
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - kg
+          - unit
+  - name: category
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - dairy
+          - fresh_produce
+          - bakery
+          - staples
+          - tea_coffee
+          - snacks
+          - beverages
+          - ice_cream
+          - personal_care
+          - sweets_dry_fruits
+  - name: unit_price_inr
+    data_tests:
+    - non_negative
+  - name: supplier_id
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('silver_suppliers')
+          field: supplier_id
+- name: silver_suppliers
+  columns:
+  - name: supplier_id
+    data_tests:
+    - unique
+    - not_null
+- name: silver_warehouses
+  columns:
+  - name: warehouse_id
+    data_tests:
+    - unique
+    - not_null
+- name: silver_weather_daily
+  data_tests:
+  - unique_combination:
+      arguments:
+        columns:
+        - weather_date
+        - city
+- name: silver_festival_calendar
+  columns:
+  - name: event_type
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - festival
+          - regional_holiday
+- name: int_orders_checked
+  description: All bronze order rows with standardised units and a priority-ordered DQ reject_reason (null = clean).
+  columns:
+  - name: reject_reason
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - DUPLICATE
+          - NULL_STORE_ID
+          - UNKNOWN_STORE
+          - UNKNOWN_SKU
+          - NEGATIVE_QUANTITY
+          - FUTURE_DATE
+          - INVALID_UNIT
+          - UOM_MISMATCH
+- name: silver_orders
+  description: Clean, deduplicated, unit-standardised order lines. Late-arriving rows accepted into their business date and
+    flagged.
+  columns:
+  - name: order_line_id
+    data_tests:
+    - unique
+    - not_null
+  - name: store_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('silver_stores')
+          field: store_id
+  - name: sku_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('silver_skus')
+          field: sku_id
+  - name: quantity
+    data_tests:
+    - not_null
+    - non_negative
+  - name: unit
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - kg
+          - unit
+  - name: order_date
+    data_tests:
+    - not_null
+    - not_after:
+        arguments:
+          reference: ingested_at
+- name: silver_inventory_snapshots
+  description: Clean, deduplicated inventory snapshots.
+  columns:
+  - name: on_hand_qty
+    data_tests:
+    - not_null
+    - non_negative
+  - name: location_type
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - dark_store
+          - warehouse
+  - name: snapshot_date
+    data_tests:
+    - not_after:
+        arguments:
+          reference: ingested_at
+  data_tests:
+  - unique_combination:
+      arguments:
+        columns:
+        - snapshot_date
+        - location_id
+        - sku_id
+- name: silver_quarantine
+  description: Rejected rows with reason codes. DUPLICATE rows are dropped (safe auto-fix); others are quarantined for review.
+  columns:
+  - name: reason_code
+    data_tests:
+    - not_null
+  - name: dq_action
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - dropped_duplicate
+          - quarantined
+- name: silver_purchase_orders
+  columns:
+  - name: po_id
+    data_tests:
+    - unique
+    - not_null
+  - name: qty_ordered
+    data_tests:
+    - non_negative
+- name: silver_shipments
+  columns:
+  - name: shipment_id
+    data_tests:
+    - unique
+    - not_null
+  - name: po_id
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('silver_purchase_orders')
+          field: po_id

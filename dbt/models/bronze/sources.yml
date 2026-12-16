@@ -1,0 +1,17 @@
+version: 2
+# Used only on Snowflake: raw files are COPY'd INTO <db>.RAW.<table>. DuckDB reads files directly.
+sources:
+  - name: raw
+    schema: RAW
+    tables:
+      - name: orders
+      - name: orders_olist
+      - name: inventory_snapshots
+      - name: purchase_orders
+      - name: shipments
+      - name: stores
+      - name: skus
+      - name: suppliers
+      - name: warehouses
+      - name: festival_calendar
+      - name: weather_daily

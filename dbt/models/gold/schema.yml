@@ -1,0 +1,116 @@
+version: 2
+models:
+- name: dim_store
+  description: Dark stores with city, region, warehouse and capacity.
+  columns:
+  - name: store_id
+    data_tests:
+    - unique
+    - not_null
+- name: dim_sku
+  description: SKUs with category, shelf life, price, cost, margin and supplier.
+  columns:
+  - name: sku_id
+    data_tests:
+    - unique
+    - not_null
+- name: dim_supplier
+  columns:
+  - name: supplier_id
+    data_tests:
+    - unique
+    - not_null
+- name: dim_date
+  description: Calendar spine (data range + 30 days for forecasting horizons).
+  columns:
+  - name: date_day
+    data_tests:
+    - unique
+    - not_null
+- name: dim_city_calendar
+  description: City x day India signals - festival window and intensity, days to next festival, regional holidays, weather,
+    heatwave and heavy-rain flags.
+  data_tests:
+  - unique_combination:
+      arguments:
+        columns:
+        - date_day
+        - city
+- name: fct_daily_demand
+  description: Daily units sold per SKU x dark store, zero-filled, with stockout and wastage. Grain for forecasting.
+  columns:
+  - name: units_sold
+    data_tests:
+    - not_null
+    - non_negative
+  - name: store_id
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('dim_store')
+          field: store_id
+  - name: sku_id
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('dim_sku')
+          field: sku_id
+  data_tests:
+  - unique_combination:
+      arguments:
+        columns:
+        - date_day
+        - store_id
+        - sku_id
+- name: fct_inventory_position
+  description: Inventory position and days of cover for dark stores and warehouses.
+  columns:
+  - name: on_hand_qty
+    data_tests:
+    - non_negative
+  data_tests:
+  - unique_combination:
+      arguments:
+        columns:
+        - snapshot_date
+        - location_id
+        - sku_id
+- name: fct_shipments
+  description: Supplier shipments with delay days, on-time, in-full and OTIF flags.
+  columns:
+  - name: shipment_id
+    data_tests:
+    - unique
+    - not_null
+  - name: supplier_id
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('dim_supplier')
+          field: supplier_id
+- name: mart_supplier_performance
+  description: Supplier x month OTIF, on-time rate, in-full rate, average and max delay.
+  data_tests:
+  - unique_combination:
+      arguments:
+        columns:
+        - supplier_id
+        - year_month
+  - expression_is_true:
+      arguments:
+        expression: otif_rate between 0 and 1
+- name: mart_service_level
+  description: Store x day fill rate (estimated), stockout rate, wastage units and value (INR).
+  columns:
+  - name: wastage_value_inr
+    data_tests:
+    - non_negative
+  data_tests:
+  - unique_combination:
+      arguments:
+        columns:
+        - date_day
+        - store_id
+  - expression_is_true:
+      arguments:
+        expression: fill_rate is null or fill_rate between 0 and 1

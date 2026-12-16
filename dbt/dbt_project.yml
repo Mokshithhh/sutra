@@ -1,0 +1,26 @@
+name: sutra
+version: "0.2.0"
+config-version: 2
+profile: sutra
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  include_olist: false
+  late_arrival_days: 2
+
+models:
+  sutra:
+    bronze:
+      +schema: bronze
+      +materialized: table
+    silver:
+      +schema: silver
+      +materialized: table
+    gold:
+      +schema: gold
+      +materialized: table
