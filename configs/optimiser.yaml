@@ -1,0 +1,29 @@
+# Risk engine and optimiser configuration. Currency: INR.
+risk:
+  window_days: 3               # look-ahead for stockout / wastage risk
+  demand_cv: 0.35              # extra-Poisson forecast uncertainty (coefficient of variation)
+  stockout_min_probability: 0.5
+  stockout_min_value_inr: 200
+  wastage_min_value_inr: 300
+  supplier_late_min_probability: 0.3
+  supplier_lookback_days: 90
+  max_alerts: 60               # top alerts handed to the agent
+
+costs:
+  stockout_goodwill_pct_of_price: 0.30   # penalty on top of lost margin (customer churn)
+  wastage_disposal_inr_per_unit: 2.0
+  transfer_trip_inr: 180                 # intra-city rider / van trip
+  transfer_inr_per_unit: 1.5
+  wh_trip_inr: 450                       # unscheduled warehouse -> store run
+  wh_inr_per_unit: 1.0
+  expedite_fixed_inr: 1500
+  expedite_premium_pct_of_cost: 0.10
+  markdown_discount_pct: 0.30
+  markdown_max_uplift_pct_of_demand: 0.6   # extra sell-through achievable by markdown
+
+constraints:
+  donor_safety_days: 1.0       # donors keep this many days of forecast demand
+  min_remaining_life_for_transfer_days: 2
+  transfer_lead_days: 0        # same-day intra-city transfer
+  wh_lead_days: 1
+  expedite_days_saved: 2

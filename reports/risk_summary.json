@@ -1,0 +1,22 @@
+{
+  "as_of": "2025-10-12",
+  "alerts_total": 1555,
+  "by_type": {
+    "stockout": 1431,
+    "supplier_delay": 45,
+    "wastage": 79
+  },
+  "by_severity": {
+    "high": 23,
+    "low": 1371,
+    "medium": 161
+  },
+  "value_at_risk_inr": {
+    "stockout": 2347890.0,
+    "supplier_delay": 1096765.0,
+    "wastage": 55037.0
+  },
+  "top_alerts_with_options": 56,
+  "top_alerts_net_benefit_inr": 399287.0,
+  "seconds": 6.9
+}

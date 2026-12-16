@@ -15,6 +15,7 @@ make dq                    # DQ agent: fix/quarantine, trust score, precision/re
 make pipeline              # dbt build: bronze -> silver -> gold + 66 tests + docs (~1 min)
 make data-sample           # small CI profile (~1 s)
 make train                 # backtest + LightGBM A/B + SHAP (~15 min)
+make risk                  # risk engine + OR-Tools action options (~10 s)
 make test
 ```
 
