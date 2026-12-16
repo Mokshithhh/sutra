@@ -17,3 +17,4 @@ dbt/logs/
 logs/
 *.egg-info/
 !data/external/.gitkeep
+dbt/.user.yml
