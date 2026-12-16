@@ -92,20 +92,12 @@ models:
           - regional_holiday
 - name: int_orders_checked
   description: All bronze order rows with standardised units and a priority-ordered DQ reject_reason (null = clean).
-  columns:
-  - name: reject_reason
-    data_tests:
-    - accepted_values:
-        arguments:
-          values:
-          - DUPLICATE
-          - NULL_STORE_ID
-          - UNKNOWN_STORE
-          - UNKNOWN_SKU
-          - NEGATIVE_QUANTITY
-          - FUTURE_DATE
-          - INVALID_UNIT
-          - UOM_MISMATCH
+  columns: []
+  data_tests:
+  - expression_is_true:
+      arguments:
+        expression: reject_reason is null or reject_reason in ('DUPLICATE','NULL_STORE_ID','UNKNOWN_STORE','UNKNOWN_SKU','NEGATIVE_QUANTITY','FUTURE_DATE','INVALID_UNIT','UOM_MISMATCH')
+          or reject_reason like 'AGENT_%'
 - name: silver_orders
   description: Clean, deduplicated, unit-standardised order lines. Late-arriving rows accepted into their business date and
     flagged.

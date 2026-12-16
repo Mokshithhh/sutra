@@ -10,6 +10,7 @@ from pathlib import Path
 import duckdb
 import pytest
 
+from sutra.dq.run import run as run_dq
 from sutra.pipeline.run import run_pipeline
 
 
@@ -20,6 +21,9 @@ def warehouse(sample_dir: Path) -> Iterator[duckdb.DuckDBPyConnection]:
     os.environ["SUTRA_DATA_DIR"] = str(sample_dir)
     os.environ["DBT_TARGET_PATH"] = str(sample_dir / "dbt_target")
     try:
+        run_dq(
+            raw_dir=sample_dir / "raw", out_dir=sample_dir / "reports"
+        )  # agent gates the pipeline
         assert run_pipeline(docs=False), "dbt build failed"
         # dbt-duckdb keeps an in-process read-write handle, so match its configuration.
         con = duckdb.connect(str(sample_dir / "sutra.duckdb"))

@@ -11,6 +11,7 @@ architecture, impact numbers and quickstart arrives in Phase 10.
 ```bash
 make setup                 # or on Windows: .\make.ps1 setup
 make data                  # 2 years x 30 dark stores x 150 SKUs (~1 min)
+make dq                    # DQ agent: fix/quarantine, trust score, precision/recall (~1.5 min)
 make pipeline              # dbt build: bronze -> silver -> gold + 66 tests + docs (~1 min)
 make data-sample           # small CI profile (~1 s)
 make test

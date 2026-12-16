@@ -81,7 +81,9 @@ def inject_order_issues(
     # Unit mismatch: grams recorded for a kg SKU (value x1000, unit label varies by source system).
     idx = chosen["unit_mismatch"]
     df.loc[df.index[idx], "quantity"] = df["quantity"].values[idx] * 1000
-    df.loc[df.index[idx], "unit"] = rng.choice(["g", "gm", "grams"], len(idx))
+    # ~30% are "silent": the value is in grams but the label still says kg (only stats can catch it).
+    labels = rng.choice(["g", "gm", "grams", "kg"], len(idx), p=[0.3, 0.2, 0.2, 0.3])
+    df.loc[df.index[idx], "unit"] = labels
 
     # Future dates: year typos and mis-keyed dates beyond the ingestion date.
     idx = chosen["future_date"]
@@ -99,6 +101,9 @@ def inject_order_issues(
     # Duplicates: the same order line re-sent in a later file (identical business content).
     idx = chosen["duplicate_order"]
     dups = df.iloc[idx].copy()
+    # ~30% are re-keyed by the source system (new line ID, identical business content).
+    rekey = rng.random(len(dups)) < 0.3
+    dups.loc[rekey, "order_line_id"] = [f"OL8{i:08d}" for i in range(int(rekey.sum()))]
     dups["_ingested_at"] = pd.to_datetime(dups["_ingested_at"]) + pd.to_timedelta(
         rng.integers(5, 600, len(dups)), unit="m"
     )

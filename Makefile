@@ -8,7 +8,7 @@ else
 endif
 PROFILE ?= full
 
-.PHONY: help setup data data-sample pipeline docs test lint format clean all
+.PHONY: help setup data data-sample dq pipeline docs test lint format clean all
 
 help:  ## Show targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-14s %s\n", $$1, $$2}'
@@ -24,6 +24,9 @@ data:  ## Phase 1: generate synthetic data (PROFILE=full|sample)
 
 data-sample:  ## Generate the small CI sample
 	$(PY) -m sutra.data_gen.generate --profile sample
+
+dq:  ## Phase 3: DQ agent - profile, fix/quarantine, trust score, eval vs ground truth
+	$(PY) -m sutra.dq.run
 
 pipeline:  ## Phase 2: dbt build bronze -> silver -> gold (+ tests, docs)
 	$(PY) -m sutra.pipeline.run
@@ -45,4 +48,4 @@ format:  ## Auto-format with ruff
 clean:  ## Remove generated data and artifacts
 	rm -rf data/raw data/artifacts data/*.duckdb data/*.json dbt/target
 
-all: data pipeline test  ## Full pipeline end to end
+all: data dq pipeline test  ## Full pipeline end to end

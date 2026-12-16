@@ -1,0 +1,201 @@
+{
+  "rows_processed": 6461643,
+  "batches_processed": 1471,
+  "batch_status": {
+    "ok": 1365,
+    "warning": 106
+  },
+  "totals_by_table": {
+    "orders": {
+      "rows_in": 3078401,
+      "rows_auto_fixed": 48762,
+      "rows_quarantined": 54868
+    },
+    "inventory_snapshots": {
+      "rows_in": 3383242,
+      "rows_auto_fixed": 6753,
+      "rows_quarantined": 6753
+    }
+  },
+  "issues_by_type": [
+    {
+      "table": "inventory_snapshots",
+      "issue_type": "inventory_duplicate",
+      "action": "auto_fixed",
+      "rows": 6753
+    },
+    {
+      "table": "inventory_snapshots",
+      "issue_type": "inventory_negative_on_hand",
+      "action": "quarantined",
+      "rows": 6753
+    },
+    {
+      "table": "orders",
+      "issue_type": "duplicate_order",
+      "action": "auto_fixed",
+      "rows": 30479
+    },
+    {
+      "table": "orders",
+      "issue_type": "future_date",
+      "action": "quarantined",
+      "rows": 9144
+    },
+    {
+      "table": "orders",
+      "issue_type": "late_arriving",
+      "action": "accepted_flagged",
+      "rows": 24383
+    },
+    {
+      "table": "orders",
+      "issue_type": "negative_quantity",
+      "action": "quarantined",
+      "rows": 18288
+    },
+    {
+      "table": "orders",
+      "issue_type": "null_store_id",
+      "action": "quarantined",
+      "rows": 12192
+    },
+    {
+      "table": "orders",
+      "issue_type": "quantity_outlier",
+      "action": "quarantined",
+      "rows": 4
+    },
+    {
+      "table": "orders",
+      "issue_type": "unit_mismatch",
+      "action": "auto_fixed",
+      "rows": 18283
+    },
+    {
+      "table": "orders",
+      "issue_type": "unknown_sku",
+      "action": "quarantined",
+      "rows": 15240
+    }
+  ],
+  "trust_score_raw": 81.9,
+  "trust_dimensions_raw": {
+    "uniqueness": 71.2,
+    "completeness": 90.6,
+    "validity": 76.4,
+    "timeliness": 87.4,
+    "consistency": 89.5
+  },
+  "trust_score_post_remediation": 97.5,
+  "trust_dimensions_post": {
+    "uniqueness": 100.0,
+    "completeness": 90.5,
+    "validity": 100.0,
+    "timeliness": 93.7,
+    "consistency": 100.0
+  },
+  "evaluation": [
+    {
+      "issue_type": "duplicate_order",
+      "injected": 30479,
+      "flagged": 30479,
+      "true_positives": 30479,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "issue_type": "future_date",
+      "injected": 9144,
+      "flagged": 9144,
+      "true_positives": 9144,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "issue_type": "inventory_duplicate",
+      "injected": 6753,
+      "flagged": 6753,
+      "true_positives": 6753,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "issue_type": "inventory_negative_on_hand",
+      "injected": 6753,
+      "flagged": 6753,
+      "true_positives": 6753,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "issue_type": "late_arriving",
+      "injected": 24383,
+      "flagged": 24383,
+      "true_positives": 24383,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "issue_type": "negative_quantity",
+      "injected": 18288,
+      "flagged": 18288,
+      "true_positives": 18288,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "issue_type": "null_store_id",
+      "injected": 12192,
+      "flagged": 12192,
+      "true_positives": 12192,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "issue_type": "quantity_outlier",
+      "injected": 0,
+      "flagged": 4,
+      "true_positives": 0,
+      "precision": 0.0,
+      "recall": NaN,
+      "f1": NaN
+    },
+    {
+      "issue_type": "unit_mismatch",
+      "injected": 18288,
+      "flagged": 18283,
+      "true_positives": 18283,
+      "precision": 1.0,
+      "recall": 0.9997,
+      "f1": 0.9999
+    },
+    {
+      "issue_type": "unknown_sku",
+      "injected": 15240,
+      "flagged": 15240,
+      "true_positives": 15240,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "issue_type": "OVERALL (micro)",
+      "injected": 141520,
+      "flagged": 141519,
+      "true_positives": 141515,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  ],
+  "narrative": "Scanned 6,461,643 rows across 1,471 batches. Raw data trust was 81.9/100; after remediation it is 97.5/100. In orders, 48,762 rows were auto-fixed (duplicates dropped, grams converted to kg) and 54,868 were quarantined for review. Most frequent issues: duplicate order (30,479), late arriving (24,383), negative quantity (18,288). Forecasts use only the cleaned data.",
+  "seconds": 89.5
+}

@@ -147,9 +147,15 @@ def test_ground_truth_matches_bronze(sample_dir: Path) -> None:
     nulls = set(o.loc[o["store_id"].isna(), "order_line_id"])
     assert nulls == set(issues["null_store_id"]["keys"])
     grams = set(o.loc[o["unit"].isin(["g", "gm", "grams"]), "order_line_id"])
-    assert grams == set(issues["unit_mismatch"]["keys"])
+    um = set(issues["unit_mismatch"]["keys"])
+    assert grams < um  # the rest are "silent" (grams labelled as kg)
     dup_ids = set(o.loc[o.duplicated("order_line_id", keep=False), "order_line_id"])
-    assert dup_ids == set(issues["duplicate_order"]["keys"])
+    dk = set(issues["duplicate_order"]["keys"])
+    assert dup_ids < dk  # the rest are re-keyed copies with a new line id
+    o = o.reset_index(drop=True)
+    content = o["order_date"].astype(str) + "|" + o["store_id"].astype(str) + "|" + o["sku_id"]
+    rekeyed = o["order_line_id"].isin(dk - dup_ids)
+    assert content[rekeyed].isin(content[~rekeyed]).all()  # same business content as an original
     future = set(
         o.loc[
             pd.to_datetime(o["order_date"]) > pd.to_datetime(o["_ingested_at"]).dt.normalize(),
