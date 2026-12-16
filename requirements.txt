@@ -25,6 +25,8 @@ ortools>=9.10
 
 # Agent
 langgraph>=0.2
+sqlglot>=25
+langgraph-checkpoint-sqlite>=2
 langchain-core>=0.3
 langchain-anthropic>=0.2
 langchain-openai>=0.2

@@ -16,6 +16,8 @@ make pipeline              # dbt build: bronze -> silver -> gold + 66 tests + do
 make data-sample           # small CI profile (~1 s)
 make train                 # backtest + LightGBM A/B + SHAP (~15 min)
 make risk                  # risk engine + OR-Tools action options (~10 s)
+make agent                 # agent triages top alerts; pauses for human approval
+make chat Q="Which Mumbai stores will stock out of milk this weekend?"
 make test
 ```
 

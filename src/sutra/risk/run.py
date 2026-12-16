@@ -61,6 +61,9 @@ def run(as_of: str | None = None) -> dict[str, Any]:
             con.unregister("tmp_df")
     finally:
         con.close()
+    from sutra.agent.sql_guard import create_gold_views
+
+    create_gold_views()
 
     summary = {
         "as_of": str(as_of),
