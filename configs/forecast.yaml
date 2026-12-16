@@ -1,0 +1,29 @@
+# Forecasting configuration
+horizon_days: 14
+# Demo "today": forecasts and alerts are produced as of this date (just before Diwali 2025).
+as_of_date: "2025-10-12"
+
+# Rolling-origin backtest: each origin refits on all data before it and forecasts the following
+# block at a >= 14-day lead (features only use information >= horizon days old).
+backtest_origins: ["2025-01-01", "2025-03-01", "2025-05-01", "2025-07-01", "2025-09-01", "2025-11-01"]
+backtest_end: "2025-12-31"
+
+# Weather at prediction time is a forecast, not an observation: perturb it in evaluation.
+weather_forecast_noise: {temp_sd_c: 2.0, rain_log_sd: 0.6}
+
+lightgbm:
+  objective: tweedie
+  tweedie_variance_power: 1.2
+  learning_rate: 0.06
+  num_leaves: 127
+  min_data_in_leaf: 200
+  feature_fraction: 0.8
+  bagging_fraction: 0.8
+  bagging_freq: 1
+  lambda_l2: 1.0
+  num_boost_round: 450
+  verbose: -1
+  seed: 42
+  num_threads: 0
+
+shap_sample_rows: 20000

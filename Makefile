@@ -8,7 +8,7 @@ else
 endif
 PROFILE ?= full
 
-.PHONY: help setup data data-sample dq pipeline docs test lint format clean all
+.PHONY: help setup data data-sample dq pipeline train docs test lint format clean all
 
 help:  ## Show targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-14s %s\n", $$1, $$2}'
@@ -31,6 +31,9 @@ dq:  ## Phase 3: DQ agent - profile, fix/quarantine, trust score, eval vs ground
 pipeline:  ## Phase 2: dbt build bronze -> silver -> gold (+ tests, docs)
 	$(PY) -m sutra.pipeline.run
 
+train:  ## Phase 4: backtest baseline vs LightGBM A/B, final fit, SHAP
+	$(PY) -m sutra.forecasting.backtest
+
 docs:  ## Serve dbt docs on http://localhost:8080
 	cd dbt && DBT_PROFILES_DIR=. ../$(PY) -m dbt.cli.main docs serve --port 8080
 
@@ -48,4 +51,4 @@ format:  ## Auto-format with ruff
 clean:  ## Remove generated data and artifacts
 	rm -rf data/raw data/artifacts data/*.duckdb data/*.json dbt/target
 
-all: data dq pipeline test  ## Full pipeline end to end
+all: data dq pipeline train test  ## Full pipeline end to end
