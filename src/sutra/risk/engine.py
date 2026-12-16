@@ -47,17 +47,26 @@ def stockout_risk(snap: Snapshot, cfg: dict[str, Any]) -> pd.DataFrame:
         on="sku_id",
     )
     df = df.merge(snap.stores[["store_id", "store_name", "city"]], on="store_id")
-    available = df["on_hand"].clip(lower=0) + df["in_transit"].fillna(0)
-    mu = df[f"cum_d{T}"].to_numpy()
-    sd = _sd(mu, cfg["demand_cv"])
-    df["available_units"] = available
+    df = df.merge(snap.bau_inflow(T), on=["store_id", "sku_id"], how="left")
+    available = (df["on_hand"].clip(lower=0) + df["in_transit"].fillna(0)).to_numpy(float)
+    inflow = df["bau_inflow"].fillna(0).to_numpy(float)
+    mu = df[f"cum_d{T}"].to_numpy(float)
+    d1 = df["cum_d1"].to_numpy(float)
+    rest = mu - d1
+    # Day 1 is served only from stock on hand / in transit; the rest of the window also gets the
+    # business-as-usual replenishment (order-up-to from the warehouse, rationed when it is short).
+    sd1, sdr = _sd(d1, cfg["demand_cv"]), _sd(rest, cfg["demand_cv"])
+    lost1 = expected_shortfall(d1, sd1, available)
+    carry = np.maximum(available - d1, 0)
+    lost_rest = expected_shortfall(rest, sdr, carry + inflow)
+    p1 = 1 - norm.cdf((available - d1) / sd1)
+    pr = 1 - norm.cdf((carry + inflow - rest) / sdr)
+    df["available_units"] = available + inflow
+    df["bau_inflow_units"] = inflow
     df["forecast_units"] = mu
-    df["probability"] = 1 - norm.cdf((available - mu) / sd)
-    df["expected_lost_units"] = expected_shortfall(mu, sd, available.to_numpy())
-    # Days to stockout: first day cumulative forecast exceeds available stock.
-    cum = np.stack([df[f"cum_d{d}"].to_numpy() for d in range(1, T + 1)], axis=1)
-    over = cum > available.to_numpy()[:, None]
-    df["days_to_event"] = np.where(over.any(axis=1), over.argmax(axis=1) + 1, T + 1)
+    df["probability"] = 1 - (1 - p1) * (1 - pr)
+    df["expected_lost_units"] = lost1 + lost_rest
+    df["days_to_event"] = np.where(p1 >= 0.5, 1, np.where(pr >= 0.5, 2, T + 1))
     margin = df["unit_price_inr"] - df["unit_cost_inr"]
     df["value_at_risk_inr"] = df["expected_lost_units"] * (
         margin + cfg["goodwill"] * df["unit_price_inr"]
@@ -153,9 +162,16 @@ def supplier_delay_risk(snap: Snapshot, cfg: dict[str, Any]) -> pd.DataFrame:
         snap.skus[["sku_id", "sku_name", "category", "unit_price_inr", "unit_cost_inr"]],
         on="sku_id",
     )
+    # Network cover: warehouse stock plus the stock already in the stores it serves.
+    st = snap.store_inv.merge(snap.stores[["store_id", "warehouse_id"]], on="store_id")
+    st["net"] = st["on_hand"].clip(lower=0) + st["in_transit"].fillna(0)
+    store_stock = st.groupby(["warehouse_id", "sku_id"], as_index=False)["net"].sum()
+    po = po.merge(store_stock, on=["warehouse_id", "sku_id"], how="left")
     days_to_promise = (pd.to_datetime(po["promised_date"]) - snap.as_of).dt.days.clip(lower=0)
     delay = po["avg_delay_when_late"].fillna(2).clip(lower=1)
-    cover_days = po["on_hand"].fillna(0) / po["regional_daily"].replace(0, np.nan)
+    cover_days = (po["on_hand"].fillna(0) + po["net"].fillna(0)) / po["regional_daily"].replace(
+        0, np.nan
+    )
     gap_days = (days_to_promise + delay - cover_days).clip(lower=0)
     short_units = gap_days.clip(upper=delay) * po["regional_daily"].fillna(0)
     po["expected_lost_units"] = po["p_late"] * short_units

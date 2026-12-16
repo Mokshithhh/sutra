@@ -8,7 +8,7 @@ else
 endif
 PROFILE ?= full
 
-.PHONY: help setup data data-sample dq pipeline train risk agent chat docs test lint format clean all
+.PHONY: help setup data data-sample dq pipeline train risk agent chat whatif docs test lint format clean all
 
 help:  ## Show targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-14s %s\n", $$1, $$2}'
@@ -43,6 +43,9 @@ agent:  ## Phase 6: agent triages top alerts (pauses for human approval)
 chat:  ## Phase 6: ask a question, e.g. make chat Q="worst supplier"
 	$(PY) -m sutra.agent.chat "$(Q)"
 
+whatif:  ## Phase 7: what-if scenarios (reorder-point vs Sutra, Monte-Carlo)
+	$(PY) -m sutra.simulate.whatif --all
+
 docs:  ## Serve dbt docs on http://localhost:8080
 	cd dbt && DBT_PROFILES_DIR=. ../$(PY) -m dbt.cli.main docs serve --port 8080
 
@@ -60,4 +63,4 @@ format:  ## Auto-format with ruff
 clean:  ## Remove generated data and artifacts
 	rm -rf data/raw data/artifacts data/*.duckdb data/*.json dbt/target
 
-all: data dq pipeline train risk agent test  ## Full pipeline end to end
+all: data dq pipeline train risk agent whatif test  ## Full pipeline end to end

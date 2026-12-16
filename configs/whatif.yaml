@@ -1,0 +1,37 @@
+# What-if scenarios. Each scenario is a list of shocks applied to the as-of network snapshot.
+# Shock types:
+#   demand        pct (+/-), optional cities, categories, sku_ids, days (horizon days affected; default all)
+#   supplier_delay supplier (id or name substring), days  -> every open PO from that supplier arrives `days` late
+#   warehouse_loss warehouse_id, pct, optional categories  -> share of warehouse stock unusable (e.g. cold-chain failure)
+#   store_closure  store_id, days, retained_pct            -> store dark for `days`; retained_pct of its demand moves
+#                                                             to same-city stores, the rest is lost
+horizon_days: 7         # days simulated
+n_samples: 40           # Monte-Carlo samples of demand and supplier lateness
+mitigate_top_n: 40      # alerts the optimiser plans actions for, per run
+scenarios:
+  diwali_surge_20:
+    title: "Diwali demand 20% above forecast (sweets, dry fruits, dairy)"
+    shocks:
+      - {type: demand, pct: 20, categories: [sweets_dry_fruits, dairy]}
+  deccan_delay_3d:
+    title: "Deccan Dairy & Sweets ships every open PO 3 days late"
+    shocks:
+      - {type: supplier_delay, supplier: "Deccan", days: 3}
+  mumbai_heatwave:
+    title: "Mumbai heatwave: beverages and ice cream +40%, dairy +15%"
+    shocks:
+      - {type: demand, pct: 40, cities: [Mumbai], categories: [beverages, ice_cream]}
+      - {type: demand, pct: 15, cities: [Mumbai], categories: [dairy]}
+  west_coldchain_failure:
+    title: "WH-WEST cold room failure: 50% of chilled warehouse stock lost"
+    shocks:
+      - {type: warehouse_loss, warehouse_id: WH-WEST, pct: 50, categories: [dairy, ice_cream]}
+  delhi_store_closure:
+    title: "DS-DEL-01 closed for 2 days (local flooding); 70% of orders shift to nearby stores"
+    shocks:
+      - {type: store_closure, store_id: DS-DEL-01, days: 2, retained_pct: 70}
+  festival_perfect_storm:
+    title: "Diwali surge +20% and Deccan 3 days late"
+    shocks:
+      - {type: demand, pct: 20, categories: [sweets_dry_fruits, dairy]}
+      - {type: supplier_delay, supplier: "Deccan", days: 3}

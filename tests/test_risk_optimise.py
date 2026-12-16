@@ -148,6 +148,7 @@ def _snapshot() -> Snapshot:
             "is_perishable": [True],
             "shelf_life_days": [3],
             "storage_type": ["chilled"],
+            "supplier_id": ["SUP-X"],
         }
     )
     inv = pd.DataFrame(
@@ -169,8 +170,32 @@ def _snapshot() -> Snapshot:
             for h in range(1, 15)
         ]
     )
-    empty = pd.DataFrame()
-    return Snapshot(pd.Timestamp("2025-10-12"), stores, skus, inv, empty, fc, empty, empty)
+    wh = pd.DataFrame(
+        {"warehouse_id": ["W"], "sku_id": ["K1"], "on_hand": [0.0], "on_order": [0.0]}
+    )
+    pos = pd.DataFrame(
+        columns=[
+            "shipment_id",
+            "po_id",
+            "supplier_id",
+            "warehouse_id",
+            "sku_id",
+            "po_date",
+            "promised_date",
+            "qty_ordered",
+            "qty_shipped",
+            "unit_cost_inr",
+        ]
+    )
+    perf = pd.DataFrame(
+        {
+            "supplier_id": ["SUP-X"],
+            "on_time_rate": [0.9],
+            "avg_delay_when_late": [1.0],
+            "n_shipments": [10],
+        }
+    )
+    return Snapshot(pd.Timestamp("2025-10-12"), stores, skus, inv, wh, fc, pos, perf)
 
 
 def test_risk_engine_flags_stockout_and_wastage() -> None:

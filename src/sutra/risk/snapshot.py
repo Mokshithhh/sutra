@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import duckdb
+import numpy as np
 import pandas as pd
 
 from sutra import paths
@@ -40,6 +41,116 @@ class Snapshot:
             out[f"cum_d{d}"] = cum.get(d, 0.0)
         out["d1"] = piv.get(1, 0.0)
         return out.reset_index()
+
+    def bau_requests(self, days: int) -> pd.DataFrame:
+        """Expected business-as-usual store replenishment arriving on days 2..``days`` (unrationed).
+
+        Mirrors the reorder-point / order-up-to policy: each evening a store orders
+        ``avg7 x (cover + lead)`` minus its stock, delivered next morning. Uses forecast demand to
+        roll stock forward; the policy itself only sees trailing sales (avg7), which is why it lags
+        festival surges.
+        """
+        from sutra.config import load_config
+
+        rcfg = load_config("data_gen")["replenishment"]
+        dem = self.demand(days)
+        df = self.store_inv.merge(dem, on=["store_id", "sku_id"], how="inner").merge(
+            self.skus[["sku_id", "shelf_life_days", "is_perishable"]], on="sku_id"
+        )
+        shelf = df["shelf_life_days"].fillna(999).astype(float)
+        cover = np.where(
+            df["is_perishable"].fillna(False),
+            np.clip(0.35 * shelf, 0.6, rcfg["store_cover_days"]["perishable"]),
+            rcfg["store_cover_days"]["non_perishable"],
+        )
+        target = df["avg_daily_sales_7d"].fillna(0).to_numpy(float) * (
+            cover + rcfg["store_lead_time_days"]
+        )
+        stock = df["on_hand"].clip(lower=0).to_numpy(float) + df["in_transit"].fillna(0).to_numpy(
+            float
+        )
+        total = np.zeros(len(df))
+        prev = np.zeros(len(df))
+        for d in range(1, days):
+            day = df[f"cum_d{d}"].to_numpy(float) - prev
+            prev = df[f"cum_d{d}"].to_numpy(float)
+            stock = np.maximum(stock - day, 0)
+            order = np.maximum(target - stock, 0)
+            stock = stock + order
+            total += order
+        out = df[["store_id", "sku_id"]].copy()
+        out["bau_request"] = total
+        return out
+
+    def wh_supply(self, days: int) -> pd.DataFrame:
+        """Expected warehouse supply for store replenishment in the window, per warehouse x SKU.
+
+        on hand + open POs due in the window weighted by the supplier's on-time rate + routine
+        warehouse reorders whose lead time fits inside the window (also on-time weighted).
+        """
+        sup = self.skus[["sku_id", "supplier_id"]].merge(
+            self.supplier_perf[["supplier_id", "on_time_rate"]], on="supplier_id", how="left"
+        )
+        sup["on_time_rate"] = sup["on_time_rate"].fillna(0.85)
+        op = self.open_pos
+        lead = (
+            (pd.to_datetime(op["promised_date"]) - pd.to_datetime(op["po_date"]))
+            .dt.days.groupby(op["supplier_id"])
+            .median()
+            if len(op)
+            else pd.Series(dtype=float)
+        )
+        sup["lead"] = sup["supplier_id"].map(lead).fillna(3).clip(lower=1)
+        out = self.wh_inv[["warehouse_id", "sku_id", "on_hand"]].copy()
+        out["on_hand"] = out["on_hand"].clip(lower=0)
+        if len(op):
+            due = op[
+                pd.to_datetime(op["promised_date"]) <= self.as_of + pd.Timedelta(days=days - 1)
+            ]
+            due = (
+                due.groupby(["warehouse_id", "sku_id"], as_index=False)["qty_ordered"]
+                .sum()
+                .rename(columns={"qty_ordered": "due"})
+            )
+            out = out.merge(due, on=["warehouse_id", "sku_id"], how="outer")
+        else:
+            out["due"] = 0.0
+        out = out.fillna({"on_hand": 0.0, "due": 0.0}).merge(sup, on="sku_id", how="left")
+        reg = self.forecast[self.forecast["horizon_day"] <= days].merge(
+            self.stores[["store_id", "warehouse_id"]], on="store_id"
+        )
+        reg = (
+            reg.groupby(["warehouse_id", "sku_id"], as_index=False)["yhat"]
+            .sum()
+            .rename(columns={"yhat": "regional_demand"})
+        )
+        out = out.merge(reg, on=["warehouse_id", "sku_id"], how="left").fillna(
+            {"regional_demand": 0.0}
+        )
+        out["due_expected"] = out["due"] * out["on_time_rate"]
+        out["reorder_expected"] = (
+            out["regional_demand"] / days * np.maximum(days - out["lead"], 0) * out["on_time_rate"]
+        )
+        out["supply"] = out["on_hand"] + out["due_expected"] + out["reorder_expected"]
+        return out
+
+    def bau_inflow(self, days: int) -> pd.DataFrame:
+        """BAU replenishment rationed pro rata by expected warehouse supply."""
+        req = self.bau_requests(days).merge(
+            self.stores[["store_id", "warehouse_id"]], on="store_id"
+        )
+        supply = self.wh_supply(days)
+        tot = (
+            req.groupby(["warehouse_id", "sku_id"], as_index=False)["bau_request"]
+            .sum()
+            .rename(columns={"bau_request": "req"})
+        )
+        r = req.merge(tot, on=["warehouse_id", "sku_id"]).merge(
+            supply[["warehouse_id", "sku_id", "supply"]], on=["warehouse_id", "sku_id"], how="left"
+        )
+        ratio = np.minimum(1.0, r["supply"].fillna(0) / r["req"].replace(0, np.nan)).fillna(0.0)
+        r["bau_inflow"] = r["bau_request"] * ratio
+        return r[["store_id", "sku_id", "bau_inflow"]]
 
 
 def load_snapshot(

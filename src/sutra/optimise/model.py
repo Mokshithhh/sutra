@@ -108,7 +108,16 @@ class Cluster:
     window_days: int
     focus_store: str | None = None
     demand_cv: float = 0.35
+    bau_inflow: np.ndarray | None = None  # business-as-usual replenishment landing in P2
     meta: dict[str, Any] = field(default_factory=dict)
+
+    @property
+    def bau(self) -> np.ndarray:
+        return (
+            np.zeros(len(self.store_ids))
+            if self.bau_inflow is None
+            else np.asarray(self.bau_inflow, float)
+        )
 
     @property
     def n(self) -> int:
@@ -148,7 +157,7 @@ def evaluate_plan(c: Cluster, plan: dict[str, Any], costs: dict[str, Any]) -> di
     for wgt, d1, d2 in c.scenarios():
         a1 = np.maximum(c.on_hand, 0) + c.in_transit + flow
         s1 = np.maximum(d1 - a1, 0)
-        a2 = a1 - (d1 - s1) + r
+        a2 = a1 - (d1 - s1) + r + c.bau
         s2 = np.maximum(d2 - a2, 0)
         sold = (d1 - s1) + (d2 - s2)
         w = (
@@ -238,7 +247,12 @@ def solve(
         solver.Add(into(i) + r[i] <= float(c.free_capacity[i]))  # receiving-store capacity
         if c.perishable and "replenish" in actions:  # never top up beyond what sells before expiry
             sellable = float(daily[i] * min(c.shelf_life_days, c.window_days))
-            solver.Add(r[i] <= max(0.0, sellable + float(c.d1[i]) - oh - float(c.in_transit[i])))
+            solver.Add(
+                r[i]
+                <= max(
+                    0.0, sellable + float(c.d1[i]) - oh - float(c.in_transit[i]) - float(c.bau[i])
+                )
+            )
         solver.Add(m[i] <= costs["markdown_max_uplift_pct_of_demand"] * float(c.d1[i] + c.d2[i]))
     solver.Add(solver.Sum(r) <= float(c.wh_available) + e)
     solver.Add(e <= big_m * u)
@@ -250,7 +264,7 @@ def solve(
             s2 = solver.NumVar(0, float(d2[i]), f"s2_{k}_{i}")
             a1 = max(float(c.on_hand[i]), 0.0) + float(c.in_transit[i]) + into(i) - out_of(i)
             solver.Add(s1 >= float(d1[i]) - a1)
-            solver.Add(s2 >= float(d2[i]) - (a1 - float(d1[i]) + s1) - r[i])
+            solver.Add(s2 >= float(d2[i]) - (a1 - float(d1[i]) + s1) - r[i] - float(c.bau[i]))
             term = c_so * (s1 + s2)
             if c.perishable:
                 w = solver.NumVar(0, inf, f"w_{k}_{i}")
@@ -335,7 +349,7 @@ def _describe_actions(c: Cluster, plan: dict[str, Any]) -> list[dict[str, Any]]:
                     "type": "warehouse_replenishment",
                     "to": c.store_ids[i],
                     "units": float(r[i]),
-                    "text": f"Send {r[i]:g} units from the regional warehouse to {c.store_names[i]} (arrives tomorrow)",
+                    "text": f"Send {r[i]:g} units from the regional warehouse to {c.store_names[i]} (lands day 2, on top of the routine replenishment)",
                 }
             )
     if plan["e"] > 0:
@@ -479,24 +493,38 @@ def cluster_from_snapshot(
     st = st.set_index("store_id").loc[ids]
     cap_col = "ambient_free" if sku["storage_type"] == "ambient" else "chilled_free"
 
-    whrow = snap.wh_inv[(snap.wh_inv["warehouse_id"] == wh) & (snap.wh_inv["sku_id"] == sku_id)]
-    wh_on_hand = float(whrow["on_hand"].clip(lower=0).sum()) if not whrow.empty else 0.0
+    ws = snap.wh_supply(window_days)
+    ws = ws[(ws["warehouse_id"] == wh) & (ws["sku_id"] == sku_id)]
+    w = ws.iloc[0] if not ws.empty else None
+    share = 1.0
     if city is not None:
         region_stores = snap.stores[snap.stores["warehouse_id"] == wh]["store_id"]
         all_dem = snap.demand(window_days)
         all_dem = all_dem[(all_dem["sku_id"] == sku_id) & all_dem["store_id"].isin(region_stores)]
-        share = dem.loc[ids, f"cum_d{window_days}"].sum() / max(
-            all_dem[f"cum_d{window_days}"].sum(), 1e-6
+        share = float(
+            dem.loc[ids, f"cum_d{window_days}"].sum()
+            / max(all_dem[f"cum_d{window_days}"].sum(), 1e-6)
         )
-        wh_on_hand *= float(share)
     pos = snap.open_pos[(snap.open_pos["sku_id"] == sku_id) & (snap.open_pos["warehouse_id"] == wh)]
     if po_id:
         pos = pos[pos["po_id"] == po_id]
-    due = pd.to_datetime(pos["promised_date"]) <= snap.as_of + pd.Timedelta(days=window_days)
-    arriving_on_time = 0.0 if wh_delay else float(pos.loc[due, "qty_ordered"].sum())
-    open_po_qty = (
-        float(pos["qty_ordered"].sum()) if wh_delay else float(pos.loc[~due, "qty_ordered"].sum())
+    p_on_time = float(w["on_time_rate"]) if w is not None else 0.85
+    due_qty = float(
+        pos.loc[
+            pd.to_datetime(pos["promised_date"]) <= snap.as_of + pd.Timedelta(days=window_days - 1),
+            "qty_ordered",
+        ].sum()
     )
+    wh_supply = share * (float(w["supply"]) if w is not None else 0.0)
+    # Expediting makes the part of the PO that would otherwise arrive late land inside the window.
+    open_po_qty = (1 - p_on_time) * float(pos["qty_ordered"].sum()) if wh_delay else 0.0
+    if not wh_delay:
+        open_po_qty = float(pos["qty_ordered"].sum()) - due_qty
+    req = snap.bau_requests(window_days).set_index(["store_id", "sku_id"])["bau_request"]
+    bau_req = np.array([float(req.get((s, sku_id), 0.0)) for s in ids])
+    # Routine replenishment is served first from the (city share of) expected warehouse supply, pro rata.
+    ratio = min(1.0, wh_supply / bau_req.sum()) if bau_req.sum() > 0 else 0.0
+    bau = bau_req * ratio
 
     shelf = sku["shelf_life_days"]
     return Cluster(
@@ -512,7 +540,8 @@ def cluster_from_snapshot(
         d1=dem.loc[ids, "d1"].to_numpy(float),
         d2=(dem.loc[ids, f"cum_d{window_days}"] - dem.loc[ids, "d1"]).to_numpy(float),
         free_capacity=st[cap_col].to_numpy(float),
-        wh_available=wh_on_hand + arriving_on_time * (float(share) if city is not None else 1.0),
+        wh_available=max(wh_supply - float(bau.sum()), 0.0),
+        bau_inflow=bau,
         open_po_qty=open_po_qty,
         price=float(sku["unit_price_inr"]),
         unit_cost=float(sku["unit_cost_inr"]),

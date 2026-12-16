@@ -28,10 +28,11 @@ $targets = [ordered]@{
     train       = { Invoke-Step "train" { & $Py -m sutra.forecasting.backtest } }
     risk        = { Invoke-Step "risk" { & $Py -m sutra.risk.run } }
     agent       = { Invoke-Step "agent" { & $Py -m sutra.agent.run --top 10 } }
+    whatif      = { Invoke-Step "whatif" { & $Py -m sutra.simulate.whatif --all } }
     test        = { Invoke-Step "test" { & $Py -m pytest } }
     lint        = { Invoke-Step "lint" { & $Py -m ruff check src tests app; & $Py -m ruff format --check src tests app } }
     format      = { Invoke-Step "format" { & $Py -m ruff check --fix src tests app; & $Py -m ruff format src tests app } }
-    all         = { & $targets["data"]; & $targets["dq"]; & $targets["pipeline"]; & $targets["train"]; & $targets["risk"]; & $targets["agent"]; & $targets["test"] }
+    all         = { & $targets["data"]; & $targets["dq"]; & $targets["pipeline"]; & $targets["train"]; & $targets["risk"]; & $targets["agent"]; & $targets["whatif"]; & $targets["test"] }
 }
 
 if ($Target -eq "help" -or -not $targets.Contains($Target)) {

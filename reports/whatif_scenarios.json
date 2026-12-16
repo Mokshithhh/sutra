@@ -1,0 +1,2485 @@
+[
+  {
+    "scenario": "diwali_surge_20",
+    "title": "Diwali demand 20% above forecast (sweets, dry fruits, dairy)",
+    "as_of": "2025-10-12",
+    "horizon_days": 7,
+    "n_samples": 40,
+    "shocks": [
+      {
+        "type": "demand",
+        "pct": 20,
+        "categories": [
+          "sweets_dry_fruits",
+          "dairy"
+        ]
+      }
+    ],
+    "baseline": {
+      "bau": {
+        "demand_units": 681624.7,
+        "lost_units": 76074.4,
+        "fill_rate_pct": 88.8,
+        "stockout_cost_inr": 7795474.5,
+        "lost_sales_inr": 13445155.7,
+        "waste_units": 754.8,
+        "waste_cost_inr": 46124.5,
+        "action_cost_inr": 0.0,
+        "markdown_units": 0.0,
+        "markdown_cost_inr": 0.0,
+        "total_cost_inr": 7841599.1,
+        "total_cost_p10_p90_inr": [
+          7519673.9,
+          8036982.7
+        ],
+        "daily_fill_rate_pct": [
+          93.4,
+          94.7,
+          91.6,
+          86.8,
+          90.0,
+          87.6,
+          81.8
+        ],
+        "fill_by_city_pct": {
+          "Bengaluru": 88.3,
+          "Chennai": 90.1,
+          "Delhi": 88.7,
+          "Hyderabad": 88.2,
+          "Kolkata": 89.1,
+          "Mumbai": 89.1
+        },
+        "fill_by_category_pct": {
+          "bakery": 98.7,
+          "beverages": 99.6,
+          "dairy": 75.9,
+          "fresh_produce": 94.1,
+          "ice_cream": 99.6,
+          "personal_care": 99.6,
+          "snacks": 99.1,
+          "staples": 99.9,
+          "sweets_dry_fruits": 37.6,
+          "tea_coffee": 99.7
+        }
+      },
+      "sutra_replenishment_only": {
+        "fill_rate_pct": 91.2,
+        "total_cost_inr": 6593963.9,
+        "waste_cost_inr": 46124.5,
+        "stockout_cost_inr": 6547839.4
+      },
+      "with_sutra": {
+        "demand_units": 681624.7,
+        "lost_units": 59660.5,
+        "fill_rate_pct": 91.2,
+        "stockout_cost_inr": 6546199.0,
+        "lost_sales_inr": 11297647.6,
+        "waste_units": 754.6,
+        "waste_cost_inr": 46071.5,
+        "action_cost_inr": 6351.0,
+        "markdown_units": 0.3,
+        "markdown_cost_inr": 48.1,
+        "total_cost_inr": 6598669.6,
+        "total_cost_p10_p90_inr": [
+          6275530.7,
+          6911759.2
+        ],
+        "daily_fill_rate_pct": [
+          93.4,
+          95.5,
+          91.5,
+          87.3,
+          94.3,
+          92.4,
+          86.2
+        ],
+        "fill_by_city_pct": {
+          "Bengaluru": 90.7,
+          "Chennai": 92.2,
+          "Delhi": 91.1,
+          "Hyderabad": 90.7,
+          "Kolkata": 92.1,
+          "Mumbai": 91.3
+        },
+        "fill_by_category_pct": {
+          "bakery": 99.2,
+          "beverages": 100.0,
+          "dairy": 81.6,
+          "fresh_produce": 95.5,
+          "ice_cream": 100.0,
+          "personal_care": 99.9,
+          "snacks": 99.9,
+          "staples": 100.0,
+          "sweets_dry_fruits": 44.8,
+          "tea_coffee": 100.0
+        }
+      },
+      "sutra_saving_inr": 1242929.4,
+      "sutra_saving_p10_p90_inr": [
+        1073361.1,
+        1397098.2
+      ],
+      "alerts": {
+        "stockout": 260,
+        "supplier_delay": 41,
+        "wastage": 79
+      },
+      "high_alerts": 11,
+      "alerts_actioned": 7,
+      "actions": [
+        {
+          "alert_id": "AL-3B6596C755",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Cow Milk 500 ml",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 2052.0,
+          "planned_net_benefit_inr": 1366.0
+        },
+        {
+          "alert_id": "AL-49A5003F08",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Gulab Jamun Tin 1 kg",
+          "option": "Aggressive rebalance (donors keep 6 hours of cover)",
+          "action_cost_inr": 184.0,
+          "planned_net_benefit_inr": 25.0
+        },
+        {
+          "alert_id": "AL-C5E9057F29",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-NORTH",
+          "sku_name": "Kaju Katli 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 3261.0,
+          "planned_net_benefit_inr": 1098.0
+        },
+        {
+          "alert_id": "AL-8961B5185D",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-NORTH",
+          "sku_name": "Gujiya 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 48.0,
+          "planned_net_benefit_inr": 12.0
+        },
+        {
+          "alert_id": "AL-3CAA5876A7",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Mishti Doi 400 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 485.0,
+          "planned_net_benefit_inr": 321.0
+        },
+        {
+          "alert_id": "AL-D7CB7C89BD",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Mathura Peda 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 185.0,
+          "planned_net_benefit_inr": 123.0
+        },
+        {
+          "alert_id": "AL-0E62097398",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Motichoor Laddoo 500 g",
+          "option": "Aggressive rebalance (donors keep 6 hours of cover)",
+          "action_cost_inr": 184.0,
+          "planned_net_benefit_inr": 96.0
+        }
+      ]
+    },
+    "scenario_result": {
+      "bau": {
+        "demand_units": 726755.0,
+        "lost_units": 108907.7,
+        "fill_rate_pct": 85.0,
+        "stockout_cost_inr": 10714352.3,
+        "lost_sales_inr": 18447976.3,
+        "waste_units": 681.2,
+        "waste_cost_inr": 41152.4,
+        "action_cost_inr": 0.0,
+        "markdown_units": 0.0,
+        "markdown_cost_inr": 0.0,
+        "total_cost_inr": 10755504.7,
+        "total_cost_p10_p90_inr": [
+          10510737.3,
+          11060195.2
+        ],
+        "daily_fill_rate_pct": [
+          91.3,
+          92.1,
+          88.6,
+          82.5,
+          86.2,
+          83.1,
+          76.6
+        ],
+        "fill_by_city_pct": {
+          "Bengaluru": 84.4,
+          "Chennai": 86.3,
+          "Delhi": 84.9,
+          "Hyderabad": 84.3,
+          "Kolkata": 85.5,
+          "Mumbai": 85.2
+        },
+        "fill_by_category_pct": {
+          "bakery": 98.8,
+          "beverages": 99.6,
+          "dairy": 68.5,
+          "fresh_produce": 94.3,
+          "ice_cream": 99.6,
+          "personal_care": 99.6,
+          "snacks": 99.1,
+          "staples": 99.9,
+          "sweets_dry_fruits": 31.4,
+          "tea_coffee": 99.7
+        }
+      },
+      "sutra_replenishment_only": {
+        "fill_rate_pct": 89.0,
+        "total_cost_inr": 8696610.7,
+        "waste_cost_inr": 41152.4,
+        "stockout_cost_inr": 8655458.3
+      },
+      "with_sutra": {
+        "demand_units": 726755.0,
+        "lost_units": 79752.6,
+        "fill_rate_pct": 89.0,
+        "stockout_cost_inr": 8637903.8,
+        "lost_sales_inr": 14894647.9,
+        "waste_units": 681.2,
+        "waste_cost_inr": 41152.4,
+        "action_cost_inr": 23584.0,
+        "markdown_units": 0.0,
+        "markdown_cost_inr": 0.0,
+        "total_cost_inr": 8702640.2,
+        "total_cost_p10_p90_inr": [
+          8306832.6,
+          9073522.7
+        ],
+        "daily_fill_rate_pct": [
+          91.3,
+          93.5,
+          88.4,
+          84.0,
+          93.0,
+          91.1,
+          83.6
+        ],
+        "fill_by_city_pct": {
+          "Bengaluru": 88.3,
+          "Chennai": 90.1,
+          "Delhi": 88.8,
+          "Hyderabad": 88.5,
+          "Kolkata": 90.0,
+          "Mumbai": 89.2
+        },
+        "fill_by_category_pct": {
+          "bakery": 99.2,
+          "beverages": 99.9,
+          "dairy": 78.1,
+          "fresh_produce": 95.8,
+          "ice_cream": 99.9,
+          "personal_care": 99.9,
+          "snacks": 99.9,
+          "staples": 100.0,
+          "sweets_dry_fruits": 40.5,
+          "tea_coffee": 100.0
+        }
+      },
+      "sutra_saving_inr": 2052864.5,
+      "sutra_saving_p10_p90_inr": [
+        1815848.5,
+        2251614.9
+      ],
+      "alerts": {
+        "stockout": 381,
+        "supplier_delay": 43,
+        "wastage": 72
+      },
+      "high_alerts": 13,
+      "alerts_actioned": 7,
+      "actions": [
+        {
+          "alert_id": "AL-253A36D570",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Full Cream Milk 1 L",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 8708.0,
+          "planned_net_benefit_inr": 3290.0
+        },
+        {
+          "alert_id": "AL-3B6596C755",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Cow Milk 500 ml",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 6948.0,
+          "planned_net_benefit_inr": 423.0
+        },
+        {
+          "alert_id": "AL-3CAA5876A7",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Mishti Doi 400 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 977.0,
+          "planned_net_benefit_inr": 759.0
+        },
+        {
+          "alert_id": "AL-A5E8A30AA1",
+          "alert_type": "stockout",
+          "location_id": "DS-DEL-05",
+          "sku_name": "Kaju Katli 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 3362.0,
+          "planned_net_benefit_inr": 2007.0
+        },
+        {
+          "alert_id": "AL-3F21645756",
+          "alert_type": "stockout",
+          "location_id": "DS-CHE-01",
+          "sku_name": "Double Toned Milk 1 L",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 539.0,
+          "planned_net_benefit_inr": 1901.0
+        },
+        {
+          "alert_id": "AL-D7CB7C89BD",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Mathura Peda 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 185.0,
+          "planned_net_benefit_inr": 323.0
+        },
+        {
+          "alert_id": "AL-AF439EDF94",
+          "alert_type": "stockout",
+          "location_id": "DS-DEL-03",
+          "sku_name": "Kaju Katli 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 2865.0,
+          "planned_net_benefit_inr": 472.0
+        }
+      ]
+    },
+    "delta": {
+      "fill_rate_pp_bau": -3.8,
+      "fill_rate_pp_with_sutra": -2.2,
+      "shock_cost_inr": 2913905.6,
+      "shock_cost_with_sutra_inr": 2103970.6,
+      "sutra_saving_inr": 2052864.5,
+      "share_of_shock_absorbed_pct": 27.8
+    },
+    "seconds": 28.7
+  },
+  {
+    "scenario": "deccan_delay_3d",
+    "title": "Deccan Dairy & Sweets ships every open PO 3 days late",
+    "as_of": "2025-10-12",
+    "horizon_days": 7,
+    "n_samples": 40,
+    "shocks": [
+      {
+        "type": "supplier_delay",
+        "supplier": "Deccan",
+        "days": 3
+      }
+    ],
+    "baseline": {
+      "bau": {
+        "demand_units": 681624.7,
+        "lost_units": 76074.4,
+        "fill_rate_pct": 88.8,
+        "stockout_cost_inr": 7795474.5,
+        "lost_sales_inr": 13445155.7,
+        "waste_units": 754.8,
+        "waste_cost_inr": 46124.5,
+        "action_cost_inr": 0.0,
+        "markdown_units": 0.0,
+        "markdown_cost_inr": 0.0,
+        "total_cost_inr": 7841599.1,
+        "total_cost_p10_p90_inr": [
+          7519673.9,
+          8036982.7
+        ],
+        "daily_fill_rate_pct": [
+          93.4,
+          94.7,
+          91.6,
+          86.8,
+          90.0,
+          87.6,
+          81.8
+        ],
+        "fill_by_city_pct": {
+          "Bengaluru": 88.3,
+          "Chennai": 90.1,
+          "Delhi": 88.7,
+          "Hyderabad": 88.2,
+          "Kolkata": 89.1,
+          "Mumbai": 89.1
+        },
+        "fill_by_category_pct": {
+          "bakery": 98.7,
+          "beverages": 99.6,
+          "dairy": 75.9,
+          "fresh_produce": 94.1,
+          "ice_cream": 99.6,
+          "personal_care": 99.6,
+          "snacks": 99.1,
+          "staples": 99.9,
+          "sweets_dry_fruits": 37.6,
+          "tea_coffee": 99.7
+        }
+      },
+      "sutra_replenishment_only": {
+        "fill_rate_pct": 91.2,
+        "total_cost_inr": 6593963.9,
+        "waste_cost_inr": 46124.5,
+        "stockout_cost_inr": 6547839.4
+      },
+      "with_sutra": {
+        "demand_units": 681624.7,
+        "lost_units": 59660.5,
+        "fill_rate_pct": 91.2,
+        "stockout_cost_inr": 6546199.0,
+        "lost_sales_inr": 11297647.6,
+        "waste_units": 754.6,
+        "waste_cost_inr": 46071.5,
+        "action_cost_inr": 6351.0,
+        "markdown_units": 0.3,
+        "markdown_cost_inr": 48.1,
+        "total_cost_inr": 6598669.6,
+        "total_cost_p10_p90_inr": [
+          6275530.7,
+          6911759.2
+        ],
+        "daily_fill_rate_pct": [
+          93.4,
+          95.5,
+          91.5,
+          87.3,
+          94.3,
+          92.4,
+          86.2
+        ],
+        "fill_by_city_pct": {
+          "Bengaluru": 90.7,
+          "Chennai": 92.2,
+          "Delhi": 91.1,
+          "Hyderabad": 90.7,
+          "Kolkata": 92.1,
+          "Mumbai": 91.3
+        },
+        "fill_by_category_pct": {
+          "bakery": 99.2,
+          "beverages": 100.0,
+          "dairy": 81.6,
+          "fresh_produce": 95.5,
+          "ice_cream": 100.0,
+          "personal_care": 99.9,
+          "snacks": 99.9,
+          "staples": 100.0,
+          "sweets_dry_fruits": 44.8,
+          "tea_coffee": 100.0
+        }
+      },
+      "sutra_saving_inr": 1242929.4,
+      "sutra_saving_p10_p90_inr": [
+        1073361.1,
+        1397098.2
+      ],
+      "alerts": {
+        "stockout": 260,
+        "supplier_delay": 41,
+        "wastage": 79
+      },
+      "high_alerts": 11,
+      "alerts_actioned": 7,
+      "actions": [
+        {
+          "alert_id": "AL-3B6596C755",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Cow Milk 500 ml",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 2052.0,
+          "planned_net_benefit_inr": 1366.0
+        },
+        {
+          "alert_id": "AL-49A5003F08",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Gulab Jamun Tin 1 kg",
+          "option": "Aggressive rebalance (donors keep 6 hours of cover)",
+          "action_cost_inr": 184.0,
+          "planned_net_benefit_inr": 25.0
+        },
+        {
+          "alert_id": "AL-C5E9057F29",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-NORTH",
+          "sku_name": "Kaju Katli 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 3261.0,
+          "planned_net_benefit_inr": 1098.0
+        },
+        {
+          "alert_id": "AL-8961B5185D",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-NORTH",
+          "sku_name": "Gujiya 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 48.0,
+          "planned_net_benefit_inr": 12.0
+        },
+        {
+          "alert_id": "AL-3CAA5876A7",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Mishti Doi 400 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 485.0,
+          "planned_net_benefit_inr": 321.0
+        },
+        {
+          "alert_id": "AL-D7CB7C89BD",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Mathura Peda 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 185.0,
+          "planned_net_benefit_inr": 123.0
+        },
+        {
+          "alert_id": "AL-0E62097398",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Motichoor Laddoo 500 g",
+          "option": "Aggressive rebalance (donors keep 6 hours of cover)",
+          "action_cost_inr": 184.0,
+          "planned_net_benefit_inr": 96.0
+        }
+      ]
+    },
+    "scenario_result": {
+      "bau": {
+        "demand_units": 681624.7,
+        "lost_units": 85511.9,
+        "fill_rate_pct": 87.5,
+        "stockout_cost_inr": 8690177.2,
+        "lost_sales_inr": 14975566.4,
+        "waste_units": 754.8,
+        "waste_cost_inr": 46124.5,
+        "action_cost_inr": 0.0,
+        "markdown_units": 0.0,
+        "markdown_cost_inr": 0.0,
+        "total_cost_inr": 8736301.7,
+        "total_cost_p10_p90_inr": [
+          8488747.6,
+          8941882.0
+        ],
+        "daily_fill_rate_pct": [
+          93.4,
+          88.8,
+          83.4,
+          81.7,
+          91.0,
+          89.5,
+          85.0
+        ],
+        "fill_by_city_pct": {
+          "Bengaluru": 86.9,
+          "Chennai": 88.7,
+          "Delhi": 87.2,
+          "Hyderabad": 86.9,
+          "Kolkata": 87.6,
+          "Mumbai": 87.8
+        },
+        "fill_by_category_pct": {
+          "bakery": 98.7,
+          "beverages": 99.6,
+          "dairy": 72.0,
+          "fresh_produce": 94.1,
+          "ice_cream": 99.6,
+          "personal_care": 99.6,
+          "snacks": 99.1,
+          "staples": 99.9,
+          "sweets_dry_fruits": 31.7,
+          "tea_coffee": 99.7
+        }
+      },
+      "sutra_replenishment_only": {
+        "fill_rate_pct": 88.7,
+        "total_cost_inr": 8334685.7,
+        "waste_cost_inr": 46124.5,
+        "stockout_cost_inr": 8288561.2
+      },
+      "with_sutra": {
+        "demand_units": 681624.7,
+        "lost_units": 76701.2,
+        "fill_rate_pct": 88.7,
+        "stockout_cost_inr": 8272358.3,
+        "lost_sales_inr": 14256010.8,
+        "waste_units": 754.6,
+        "waste_cost_inr": 46071.5,
+        "action_cost_inr": 169220.9,
+        "markdown_units": 0.3,
+        "markdown_cost_inr": 48.1,
+        "total_cost_inr": 8487698.8,
+        "total_cost_p10_p90_inr": [
+          8261439.6,
+          8689123.5
+        ],
+        "daily_fill_rate_pct": [
+          93.4,
+          93.4,
+          85.9,
+          83.0,
+          91.4,
+          91.7,
+          83.9
+        ],
+        "fill_by_city_pct": {
+          "Bengaluru": 88.1,
+          "Chennai": 89.9,
+          "Delhi": 88.6,
+          "Hyderabad": 88.1,
+          "Kolkata": 89.7,
+          "Mumbai": 88.8
+        },
+        "fill_by_category_pct": {
+          "bakery": 99.2,
+          "beverages": 100.0,
+          "dairy": 74.9,
+          "fresh_produce": 95.5,
+          "ice_cream": 100.0,
+          "personal_care": 99.9,
+          "snacks": 99.9,
+          "staples": 100.0,
+          "sweets_dry_fruits": 32.2,
+          "tea_coffee": 100.0
+        }
+      },
+      "sutra_saving_inr": 248602.9,
+      "sutra_saving_p10_p90_inr": [
+        191348.4,
+        293374.7
+      ],
+      "alerts": {
+        "stockout": 527,
+        "supplier_delay": 41,
+        "wastage": 79
+      },
+      "high_alerts": 11,
+      "alerts_actioned": 22,
+      "actions": [
+        {
+          "alert_id": "AL-253A36D570",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Full Cream Milk 1 L",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 14075.0,
+          "planned_net_benefit_inr": 36583.0
+        },
+        {
+          "alert_id": "AL-64BEA709F4",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-NORTH",
+          "sku_name": "Sweet Lassi 200 ml",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 4045.0,
+          "planned_net_benefit_inr": 8183.0
+        },
+        {
+          "alert_id": "AL-8BC8279803",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Sweet Lassi 200 ml",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 6576.0,
+          "planned_net_benefit_inr": 7186.0
+        },
+        {
+          "alert_id": "AL-9ACE72D58B",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-NORTH",
+          "sku_name": "Full Cream Milk 1 L",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 2358.0,
+          "planned_net_benefit_inr": 404.0
+        },
+        {
+          "alert_id": "AL-71943EC718",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Kaju Katli 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 11135.0,
+          "planned_net_benefit_inr": 13609.0
+        },
+        {
+          "alert_id": "AL-3B6596C755",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Cow Milk 500 ml",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 17216.0,
+          "planned_net_benefit_inr": 13903.0
+        },
+        {
+          "alert_id": "AL-96F9BABE61",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Soan Papdi 500 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 11147.0,
+          "planned_net_benefit_inr": 8722.0
+        },
+        {
+          "alert_id": "AL-B81596F547",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Sheer Khurma Kit 300 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 11549.0,
+          "planned_net_benefit_inr": 14364.0
+        },
+        {
+          "alert_id": "AL-CD66B2AE68",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Flavoured Milk 180 ml",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 11880.0,
+          "planned_net_benefit_inr": 5243.0
+        },
+        {
+          "alert_id": "AL-49A5003F08",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Gulab Jamun Tin 1 kg",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 13675.0,
+          "planned_net_benefit_inr": 9108.0
+        },
+        {
+          "alert_id": "AL-D6DBEA174F",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-NORTH",
+          "sku_name": "Medjool Dates 500 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 5464.0,
+          "planned_net_benefit_inr": 6329.0
+        },
+        {
+          "alert_id": "AL-AE68EF7B7A",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Dry Fruit Gift Box 500 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 5520.0,
+          "planned_net_benefit_inr": 2568.0
+        },
+        {
+          "alert_id": "AL-7CAC1C8465",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Medjool Dates 500 g",
+          "option": "Expedite the supplier PO and top up stores",
+          "action_cost_inr": 8335.0,
+          "planned_net_benefit_inr": 5953.0
+        },
+        {
+          "alert_id": "AL-C5E9057F29",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-NORTH",
+          "sku_name": "Kaju Katli 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 4776.0,
+          "planned_net_benefit_inr": 6480.0
+        },
+        {
+          "alert_id": "AL-9F71886099",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-NORTH",
+          "sku_name": "Motichoor Laddoo 500 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 2243.0,
+          "planned_net_benefit_inr": 173.0
+        }
+      ]
+    },
+    "delta": {
+      "fill_rate_pp_bau": -1.4,
+      "fill_rate_pp_with_sutra": -2.5,
+      "shock_cost_inr": 894702.6,
+      "shock_cost_with_sutra_inr": 1889029.2,
+      "sutra_saving_inr": 248602.9,
+      "share_of_shock_absorbed_pct": -111.1
+    },
+    "seconds": 41.6
+  },
+  {
+    "scenario": "mumbai_heatwave",
+    "title": "Mumbai heatwave: beverages and ice cream +40%, dairy +15%",
+    "as_of": "2025-10-12",
+    "horizon_days": 7,
+    "n_samples": 40,
+    "shocks": [
+      {
+        "type": "demand",
+        "pct": 40,
+        "cities": [
+          "Mumbai"
+        ],
+        "categories": [
+          "beverages",
+          "ice_cream"
+        ]
+      },
+      {
+        "type": "demand",
+        "pct": 15,
+        "cities": [
+          "Mumbai"
+        ],
+        "categories": [
+          "dairy"
+        ]
+      }
+    ],
+    "baseline": {
+      "bau": {
+        "demand_units": 681624.7,
+        "lost_units": 76074.4,
+        "fill_rate_pct": 88.8,
+        "stockout_cost_inr": 7795474.5,
+        "lost_sales_inr": 13445155.7,
+        "waste_units": 754.8,
+        "waste_cost_inr": 46124.5,
+        "action_cost_inr": 0.0,
+        "markdown_units": 0.0,
+        "markdown_cost_inr": 0.0,
+        "total_cost_inr": 7841599.1,
+        "total_cost_p10_p90_inr": [
+          7519673.9,
+          8036982.7
+        ],
+        "daily_fill_rate_pct": [
+          93.4,
+          94.7,
+          91.6,
+          86.8,
+          90.0,
+          87.6,
+          81.8
+        ],
+        "fill_by_city_pct": {
+          "Bengaluru": 88.3,
+          "Chennai": 90.1,
+          "Delhi": 88.7,
+          "Hyderabad": 88.2,
+          "Kolkata": 89.1,
+          "Mumbai": 89.1
+        },
+        "fill_by_category_pct": {
+          "bakery": 98.7,
+          "beverages": 99.6,
+          "dairy": 75.9,
+          "fresh_produce": 94.1,
+          "ice_cream": 99.6,
+          "personal_care": 99.6,
+          "snacks": 99.1,
+          "staples": 99.9,
+          "sweets_dry_fruits": 37.6,
+          "tea_coffee": 99.7
+        }
+      },
+      "sutra_replenishment_only": {
+        "fill_rate_pct": 91.2,
+        "total_cost_inr": 6593963.9,
+        "waste_cost_inr": 46124.5,
+        "stockout_cost_inr": 6547839.4
+      },
+      "with_sutra": {
+        "demand_units": 681624.7,
+        "lost_units": 59660.5,
+        "fill_rate_pct": 91.2,
+        "stockout_cost_inr": 6546199.0,
+        "lost_sales_inr": 11297647.6,
+        "waste_units": 754.6,
+        "waste_cost_inr": 46071.5,
+        "action_cost_inr": 6351.0,
+        "markdown_units": 0.3,
+        "markdown_cost_inr": 48.1,
+        "total_cost_inr": 6598669.6,
+        "total_cost_p10_p90_inr": [
+          6275530.7,
+          6911759.2
+        ],
+        "daily_fill_rate_pct": [
+          93.4,
+          95.5,
+          91.5,
+          87.3,
+          94.3,
+          92.4,
+          86.2
+        ],
+        "fill_by_city_pct": {
+          "Bengaluru": 90.7,
+          "Chennai": 92.2,
+          "Delhi": 91.1,
+          "Hyderabad": 90.7,
+          "Kolkata": 92.1,
+          "Mumbai": 91.3
+        },
+        "fill_by_category_pct": {
+          "bakery": 99.2,
+          "beverages": 100.0,
+          "dairy": 81.6,
+          "fresh_produce": 95.5,
+          "ice_cream": 100.0,
+          "personal_care": 99.9,
+          "snacks": 99.9,
+          "staples": 100.0,
+          "sweets_dry_fruits": 44.8,
+          "tea_coffee": 100.0
+        }
+      },
+      "sutra_saving_inr": 1242929.4,
+      "sutra_saving_p10_p90_inr": [
+        1073361.1,
+        1397098.2
+      ],
+      "alerts": {
+        "stockout": 260,
+        "supplier_delay": 41,
+        "wastage": 79
+      },
+      "high_alerts": 11,
+      "alerts_actioned": 7,
+      "actions": [
+        {
+          "alert_id": "AL-3B6596C755",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Cow Milk 500 ml",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 2052.0,
+          "planned_net_benefit_inr": 1366.0
+        },
+        {
+          "alert_id": "AL-49A5003F08",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Gulab Jamun Tin 1 kg",
+          "option": "Aggressive rebalance (donors keep 6 hours of cover)",
+          "action_cost_inr": 184.0,
+          "planned_net_benefit_inr": 25.0
+        },
+        {
+          "alert_id": "AL-C5E9057F29",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-NORTH",
+          "sku_name": "Kaju Katli 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 3261.0,
+          "planned_net_benefit_inr": 1098.0
+        },
+        {
+          "alert_id": "AL-8961B5185D",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-NORTH",
+          "sku_name": "Gujiya 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 48.0,
+          "planned_net_benefit_inr": 12.0
+        },
+        {
+          "alert_id": "AL-3CAA5876A7",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Mishti Doi 400 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 485.0,
+          "planned_net_benefit_inr": 321.0
+        },
+        {
+          "alert_id": "AL-D7CB7C89BD",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Mathura Peda 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 185.0,
+          "planned_net_benefit_inr": 123.0
+        },
+        {
+          "alert_id": "AL-0E62097398",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Motichoor Laddoo 500 g",
+          "option": "Aggressive rebalance (donors keep 6 hours of cover)",
+          "action_cost_inr": 184.0,
+          "planned_net_benefit_inr": 96.0
+        }
+      ]
+    },
+    "scenario_result": {
+      "bau": {
+        "demand_units": 695816.2,
+        "lost_units": 81527.4,
+        "fill_rate_pct": 88.3,
+        "stockout_cost_inr": 8081558.0,
+        "lost_sales_inr": 13924152.2,
+        "waste_units": 740.3,
+        "waste_cost_inr": 44918.3,
+        "action_cost_inr": 0.0,
+        "markdown_units": 0.0,
+        "markdown_cost_inr": 0.0,
+        "total_cost_inr": 8126476.3,
+        "total_cost_p10_p90_inr": [
+          7897387.5,
+          8450284.5
+        ],
+        "daily_fill_rate_pct": [
+          93.1,
+          94.1,
+          91.1,
+          86.4,
+          89.6,
+          86.9,
+          81.0
+        ],
+        "fill_by_city_pct": {
+          "Bengaluru": 87.8,
+          "Chennai": 89.6,
+          "Delhi": 88.9,
+          "Hyderabad": 87.7,
+          "Kolkata": 89.1,
+          "Mumbai": 87.5
+        },
+        "fill_by_category_pct": {
+          "bakery": 98.8,
+          "beverages": 99.7,
+          "dairy": 74.2,
+          "fresh_produce": 93.7,
+          "ice_cream": 99.6,
+          "personal_care": 99.6,
+          "snacks": 99.1,
+          "staples": 99.9,
+          "sweets_dry_fruits": 37.3,
+          "tea_coffee": 99.7
+        }
+      },
+      "sutra_replenishment_only": {
+        "fill_rate_pct": 91.0,
+        "total_cost_inr": 6775923.3,
+        "waste_cost_inr": 44918.3,
+        "stockout_cost_inr": 6731005.0
+      },
+      "with_sutra": {
+        "demand_units": 695816.2,
+        "lost_units": 62931.1,
+        "fill_rate_pct": 91.0,
+        "stockout_cost_inr": 6729479.6,
+        "lost_sales_inr": 11600595.8,
+        "waste_units": 740.2,
+        "waste_cost_inr": 44877.8,
+        "action_cost_inr": 6380.0,
+        "markdown_units": 0.3,
+        "markdown_cost_inr": 48.1,
+        "total_cost_inr": 6780785.6,
+        "total_cost_p10_p90_inr": [
+          6485674.5,
+          7111005.3
+        ],
+        "daily_fill_rate_pct": [
+          93.1,
+          94.9,
+          91.0,
+          87.1,
+          94.2,
+          92.3,
+          85.9
+        ],
+        "fill_by_city_pct": {
+          "Bengaluru": 90.2,
+          "Chennai": 91.7,
+          "Delhi": 91.2,
+          "Hyderabad": 90.3,
+          "Kolkata": 92.1,
+          "Mumbai": 90.8
+        },
+        "fill_by_category_pct": {
+          "bakery": 99.2,
+          "beverages": 100.0,
+          "dairy": 80.7,
+          "fresh_produce": 95.3,
+          "ice_cream": 99.9,
+          "personal_care": 99.9,
+          "snacks": 99.9,
+          "staples": 100.0,
+          "sweets_dry_fruits": 44.6,
+          "tea_coffee": 100.0
+        }
+      },
+      "sutra_saving_inr": 1345690.7,
+      "sutra_saving_p10_p90_inr": [
+        1109722.0,
+        1578352.9
+      ],
+      "alerts": {
+        "stockout": 268,
+        "supplier_delay": 41,
+        "wastage": 78
+      },
+      "high_alerts": 10,
+      "alerts_actioned": 8,
+      "actions": [
+        {
+          "alert_id": "AL-3B6596C755",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Cow Milk 500 ml",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 1565.0,
+          "planned_net_benefit_inr": 1442.0
+        },
+        {
+          "alert_id": "AL-49A5003F08",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Gulab Jamun Tin 1 kg",
+          "option": "Aggressive rebalance (donors keep 6 hours of cover)",
+          "action_cost_inr": 184.0,
+          "planned_net_benefit_inr": 25.0
+        },
+        {
+          "alert_id": "AL-C5E9057F29",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-NORTH",
+          "sku_name": "Kaju Katli 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 3261.0,
+          "planned_net_benefit_inr": 1098.0
+        },
+        {
+          "alert_id": "AL-3CAA5876A7",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Mishti Doi 400 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 485.0,
+          "planned_net_benefit_inr": 321.0
+        },
+        {
+          "alert_id": "AL-8961B5185D",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-NORTH",
+          "sku_name": "Gujiya 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 48.0,
+          "planned_net_benefit_inr": 12.0
+        },
+        {
+          "alert_id": "AL-D7CB7C89BD",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Mathura Peda 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 185.0,
+          "planned_net_benefit_inr": 123.0
+        },
+        {
+          "alert_id": "AL-0E62097398",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Motichoor Laddoo 500 g",
+          "option": "Aggressive rebalance (donors keep 6 hours of cover)",
+          "action_cost_inr": 184.0,
+          "planned_net_benefit_inr": 96.0
+        },
+        {
+          "alert_id": "AL-87D3C1A296",
+          "alert_type": "stockout",
+          "location_id": "DS-MUM-02",
+          "sku_name": "Fresh Cream 250 ml",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 516.0,
+          "planned_net_benefit_inr": 588.0
+        }
+      ]
+    },
+    "delta": {
+      "fill_rate_pp_bau": -0.6,
+      "fill_rate_pp_with_sutra": -0.3,
+      "shock_cost_inr": 284877.3,
+      "shock_cost_with_sutra_inr": 182115.9,
+      "sutra_saving_inr": 1345690.7,
+      "share_of_shock_absorbed_pct": 36.1
+    },
+    "seconds": 37.6
+  },
+  {
+    "scenario": "west_coldchain_failure",
+    "title": "WH-WEST cold room failure: 50% of chilled warehouse stock lost",
+    "as_of": "2025-10-12",
+    "horizon_days": 7,
+    "n_samples": 40,
+    "shocks": [
+      {
+        "type": "warehouse_loss",
+        "warehouse_id": "WH-WEST",
+        "pct": 50,
+        "categories": [
+          "dairy",
+          "ice_cream"
+        ]
+      }
+    ],
+    "baseline": {
+      "bau": {
+        "demand_units": 681624.7,
+        "lost_units": 76074.4,
+        "fill_rate_pct": 88.8,
+        "stockout_cost_inr": 7795474.5,
+        "lost_sales_inr": 13445155.7,
+        "waste_units": 754.8,
+        "waste_cost_inr": 46124.5,
+        "action_cost_inr": 0.0,
+        "markdown_units": 0.0,
+        "markdown_cost_inr": 0.0,
+        "total_cost_inr": 7841599.1,
+        "total_cost_p10_p90_inr": [
+          7519673.9,
+          8036982.7
+        ],
+        "daily_fill_rate_pct": [
+          93.4,
+          94.7,
+          91.6,
+          86.8,
+          90.0,
+          87.6,
+          81.8
+        ],
+        "fill_by_city_pct": {
+          "Bengaluru": 88.3,
+          "Chennai": 90.1,
+          "Delhi": 88.7,
+          "Hyderabad": 88.2,
+          "Kolkata": 89.1,
+          "Mumbai": 89.1
+        },
+        "fill_by_category_pct": {
+          "bakery": 98.7,
+          "beverages": 99.6,
+          "dairy": 75.9,
+          "fresh_produce": 94.1,
+          "ice_cream": 99.6,
+          "personal_care": 99.6,
+          "snacks": 99.1,
+          "staples": 99.9,
+          "sweets_dry_fruits": 37.6,
+          "tea_coffee": 99.7
+        }
+      },
+      "sutra_replenishment_only": {
+        "fill_rate_pct": 91.2,
+        "total_cost_inr": 6593963.9,
+        "waste_cost_inr": 46124.5,
+        "stockout_cost_inr": 6547839.4
+      },
+      "with_sutra": {
+        "demand_units": 681624.7,
+        "lost_units": 59660.5,
+        "fill_rate_pct": 91.2,
+        "stockout_cost_inr": 6546199.0,
+        "lost_sales_inr": 11297647.6,
+        "waste_units": 754.6,
+        "waste_cost_inr": 46071.5,
+        "action_cost_inr": 6351.0,
+        "markdown_units": 0.3,
+        "markdown_cost_inr": 48.1,
+        "total_cost_inr": 6598669.6,
+        "total_cost_p10_p90_inr": [
+          6275530.7,
+          6911759.2
+        ],
+        "daily_fill_rate_pct": [
+          93.4,
+          95.5,
+          91.5,
+          87.3,
+          94.3,
+          92.4,
+          86.2
+        ],
+        "fill_by_city_pct": {
+          "Bengaluru": 90.7,
+          "Chennai": 92.2,
+          "Delhi": 91.1,
+          "Hyderabad": 90.7,
+          "Kolkata": 92.1,
+          "Mumbai": 91.3
+        },
+        "fill_by_category_pct": {
+          "bakery": 99.2,
+          "beverages": 100.0,
+          "dairy": 81.6,
+          "fresh_produce": 95.5,
+          "ice_cream": 100.0,
+          "personal_care": 99.9,
+          "snacks": 99.9,
+          "staples": 100.0,
+          "sweets_dry_fruits": 44.8,
+          "tea_coffee": 100.0
+        }
+      },
+      "sutra_saving_inr": 1242929.4,
+      "sutra_saving_p10_p90_inr": [
+        1073361.1,
+        1397098.2
+      ],
+      "alerts": {
+        "stockout": 260,
+        "supplier_delay": 41,
+        "wastage": 79
+      },
+      "high_alerts": 11,
+      "alerts_actioned": 7,
+      "actions": [
+        {
+          "alert_id": "AL-3B6596C755",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Cow Milk 500 ml",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 2052.0,
+          "planned_net_benefit_inr": 1366.0
+        },
+        {
+          "alert_id": "AL-49A5003F08",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Gulab Jamun Tin 1 kg",
+          "option": "Aggressive rebalance (donors keep 6 hours of cover)",
+          "action_cost_inr": 184.0,
+          "planned_net_benefit_inr": 25.0
+        },
+        {
+          "alert_id": "AL-C5E9057F29",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-NORTH",
+          "sku_name": "Kaju Katli 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 3261.0,
+          "planned_net_benefit_inr": 1098.0
+        },
+        {
+          "alert_id": "AL-8961B5185D",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-NORTH",
+          "sku_name": "Gujiya 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 48.0,
+          "planned_net_benefit_inr": 12.0
+        },
+        {
+          "alert_id": "AL-3CAA5876A7",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Mishti Doi 400 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 485.0,
+          "planned_net_benefit_inr": 321.0
+        },
+        {
+          "alert_id": "AL-D7CB7C89BD",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Mathura Peda 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 185.0,
+          "planned_net_benefit_inr": 123.0
+        },
+        {
+          "alert_id": "AL-0E62097398",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Motichoor Laddoo 500 g",
+          "option": "Aggressive rebalance (donors keep 6 hours of cover)",
+          "action_cost_inr": 184.0,
+          "planned_net_benefit_inr": 96.0
+        }
+      ]
+    },
+    "scenario_result": {
+      "bau": {
+        "demand_units": 681624.7,
+        "lost_units": 76733.7,
+        "fill_rate_pct": 88.7,
+        "stockout_cost_inr": 7825223.8,
+        "lost_sales_inr": 13495641.5,
+        "waste_units": 754.8,
+        "waste_cost_inr": 46124.5,
+        "action_cost_inr": 0.0,
+        "markdown_units": 0.0,
+        "markdown_cost_inr": 0.0,
+        "total_cost_inr": 7871348.3,
+        "total_cost_p10_p90_inr": [
+          7547516.3,
+          8070573.2
+        ],
+        "daily_fill_rate_pct": [
+          93.4,
+          94.5,
+          91.5,
+          86.7,
+          90.1,
+          87.5,
+          81.6
+        ],
+        "fill_by_city_pct": {
+          "Bengaluru": 88.2,
+          "Chennai": 89.9,
+          "Delhi": 88.7,
+          "Hyderabad": 88.0,
+          "Kolkata": 89.1,
+          "Mumbai": 88.9
+        },
+        "fill_by_category_pct": {
+          "bakery": 98.7,
+          "beverages": 99.6,
+          "dairy": 75.5,
+          "fresh_produce": 94.1,
+          "ice_cream": 99.6,
+          "personal_care": 99.6,
+          "snacks": 99.1,
+          "staples": 99.9,
+          "sweets_dry_fruits": 37.6,
+          "tea_coffee": 99.7
+        }
+      },
+      "sutra_replenishment_only": {
+        "fill_rate_pct": 91.2,
+        "total_cost_inr": 6623740.7,
+        "waste_cost_inr": 46124.5,
+        "stockout_cost_inr": 6577616.2
+      },
+      "with_sutra": {
+        "demand_units": 681624.7,
+        "lost_units": 60316.3,
+        "fill_rate_pct": 91.2,
+        "stockout_cost_inr": 6575862.2,
+        "lost_sales_inr": 11347966.5,
+        "waste_units": 754.6,
+        "waste_cost_inr": 46071.5,
+        "action_cost_inr": 4299.0,
+        "markdown_units": 0.3,
+        "markdown_cost_inr": 48.1,
+        "total_cost_inr": 6626280.8,
+        "total_cost_p10_p90_inr": [
+          6301552.9,
+          6938475.8
+        ],
+        "daily_fill_rate_pct": [
+          93.4,
+          95.2,
+          91.4,
+          87.2,
+          94.2,
+          92.4,
+          86.2
+        ],
+        "fill_by_city_pct": {
+          "Bengaluru": 90.5,
+          "Chennai": 92.1,
+          "Delhi": 91.1,
+          "Hyderabad": 90.6,
+          "Kolkata": 92.1,
+          "Mumbai": 91.2
+        },
+        "fill_by_category_pct": {
+          "bakery": 99.2,
+          "beverages": 100.0,
+          "dairy": 81.2,
+          "fresh_produce": 95.5,
+          "ice_cream": 100.0,
+          "personal_care": 99.9,
+          "snacks": 99.9,
+          "staples": 100.0,
+          "sweets_dry_fruits": 44.8,
+          "tea_coffee": 100.0
+        }
+      },
+      "sutra_saving_inr": 1245067.5,
+      "sutra_saving_p10_p90_inr": [
+        1083387.6,
+        1399399.9
+      ],
+      "alerts": {
+        "stockout": 261,
+        "supplier_delay": 41,
+        "wastage": 79
+      },
+      "high_alerts": 11,
+      "alerts_actioned": 6,
+      "actions": [
+        {
+          "alert_id": "AL-49A5003F08",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Gulab Jamun Tin 1 kg",
+          "option": "Aggressive rebalance (donors keep 6 hours of cover)",
+          "action_cost_inr": 184.0,
+          "planned_net_benefit_inr": 25.0
+        },
+        {
+          "alert_id": "AL-C5E9057F29",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-NORTH",
+          "sku_name": "Kaju Katli 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 3261.0,
+          "planned_net_benefit_inr": 1098.0
+        },
+        {
+          "alert_id": "AL-3CAA5876A7",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Mishti Doi 400 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 485.0,
+          "planned_net_benefit_inr": 321.0
+        },
+        {
+          "alert_id": "AL-8961B5185D",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-NORTH",
+          "sku_name": "Gujiya 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 48.0,
+          "planned_net_benefit_inr": 12.0
+        },
+        {
+          "alert_id": "AL-D7CB7C89BD",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Mathura Peda 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 185.0,
+          "planned_net_benefit_inr": 123.0
+        },
+        {
+          "alert_id": "AL-0E62097398",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Motichoor Laddoo 500 g",
+          "option": "Aggressive rebalance (donors keep 6 hours of cover)",
+          "action_cost_inr": 184.0,
+          "planned_net_benefit_inr": 96.0
+        }
+      ]
+    },
+    "delta": {
+      "fill_rate_pp_bau": -0.1,
+      "fill_rate_pp_with_sutra": -0.1,
+      "shock_cost_inr": 29749.2,
+      "shock_cost_with_sutra_inr": 27611.2,
+      "sutra_saving_inr": 1245067.5,
+      "share_of_shock_absorbed_pct": 7.2
+    },
+    "seconds": 28.8
+  },
+  {
+    "scenario": "delhi_store_closure",
+    "title": "DS-DEL-01 closed for 2 days (local flooding); 70% of orders shift to nearby stores",
+    "as_of": "2025-10-12",
+    "horizon_days": 7,
+    "n_samples": 40,
+    "shocks": [
+      {
+        "type": "store_closure",
+        "store_id": "DS-DEL-01",
+        "days": 2,
+        "retained_pct": 70
+      }
+    ],
+    "baseline": {
+      "bau": {
+        "demand_units": 681624.7,
+        "lost_units": 76074.4,
+        "fill_rate_pct": 88.8,
+        "stockout_cost_inr": 7795474.5,
+        "lost_sales_inr": 13445155.7,
+        "waste_units": 754.8,
+        "waste_cost_inr": 46124.5,
+        "action_cost_inr": 0.0,
+        "markdown_units": 0.0,
+        "markdown_cost_inr": 0.0,
+        "total_cost_inr": 7841599.1,
+        "total_cost_p10_p90_inr": [
+          7519673.9,
+          8036982.7
+        ],
+        "daily_fill_rate_pct": [
+          93.4,
+          94.7,
+          91.6,
+          86.8,
+          90.0,
+          87.6,
+          81.8
+        ],
+        "fill_by_city_pct": {
+          "Bengaluru": 88.3,
+          "Chennai": 90.1,
+          "Delhi": 88.7,
+          "Hyderabad": 88.2,
+          "Kolkata": 89.1,
+          "Mumbai": 89.1
+        },
+        "fill_by_category_pct": {
+          "bakery": 98.7,
+          "beverages": 99.6,
+          "dairy": 75.9,
+          "fresh_produce": 94.1,
+          "ice_cream": 99.6,
+          "personal_care": 99.6,
+          "snacks": 99.1,
+          "staples": 99.9,
+          "sweets_dry_fruits": 37.6,
+          "tea_coffee": 99.7
+        }
+      },
+      "sutra_replenishment_only": {
+        "fill_rate_pct": 91.2,
+        "total_cost_inr": 6593963.9,
+        "waste_cost_inr": 46124.5,
+        "stockout_cost_inr": 6547839.4
+      },
+      "with_sutra": {
+        "demand_units": 681624.7,
+        "lost_units": 59660.5,
+        "fill_rate_pct": 91.2,
+        "stockout_cost_inr": 6546199.0,
+        "lost_sales_inr": 11297647.6,
+        "waste_units": 754.6,
+        "waste_cost_inr": 46071.5,
+        "action_cost_inr": 6351.0,
+        "markdown_units": 0.3,
+        "markdown_cost_inr": 48.1,
+        "total_cost_inr": 6598669.6,
+        "total_cost_p10_p90_inr": [
+          6275530.7,
+          6911759.2
+        ],
+        "daily_fill_rate_pct": [
+          93.4,
+          95.5,
+          91.5,
+          87.3,
+          94.3,
+          92.4,
+          86.2
+        ],
+        "fill_by_city_pct": {
+          "Bengaluru": 90.7,
+          "Chennai": 92.2,
+          "Delhi": 91.1,
+          "Hyderabad": 90.7,
+          "Kolkata": 92.1,
+          "Mumbai": 91.3
+        },
+        "fill_by_category_pct": {
+          "bakery": 99.2,
+          "beverages": 100.0,
+          "dairy": 81.6,
+          "fresh_produce": 95.5,
+          "ice_cream": 100.0,
+          "personal_care": 99.9,
+          "snacks": 99.9,
+          "staples": 100.0,
+          "sweets_dry_fruits": 44.8,
+          "tea_coffee": 100.0
+        }
+      },
+      "sutra_saving_inr": 1242929.4,
+      "sutra_saving_p10_p90_inr": [
+        1073361.1,
+        1397098.2
+      ],
+      "alerts": {
+        "stockout": 260,
+        "supplier_delay": 41,
+        "wastage": 79
+      },
+      "high_alerts": 11,
+      "alerts_actioned": 7,
+      "actions": [
+        {
+          "alert_id": "AL-3B6596C755",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Cow Milk 500 ml",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 2052.0,
+          "planned_net_benefit_inr": 1366.0
+        },
+        {
+          "alert_id": "AL-49A5003F08",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Gulab Jamun Tin 1 kg",
+          "option": "Aggressive rebalance (donors keep 6 hours of cover)",
+          "action_cost_inr": 184.0,
+          "planned_net_benefit_inr": 25.0
+        },
+        {
+          "alert_id": "AL-C5E9057F29",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-NORTH",
+          "sku_name": "Kaju Katli 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 3261.0,
+          "planned_net_benefit_inr": 1098.0
+        },
+        {
+          "alert_id": "AL-8961B5185D",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-NORTH",
+          "sku_name": "Gujiya 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 48.0,
+          "planned_net_benefit_inr": 12.0
+        },
+        {
+          "alert_id": "AL-3CAA5876A7",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Mishti Doi 400 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 485.0,
+          "planned_net_benefit_inr": 321.0
+        },
+        {
+          "alert_id": "AL-D7CB7C89BD",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Mathura Peda 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 185.0,
+          "planned_net_benefit_inr": 123.0
+        },
+        {
+          "alert_id": "AL-0E62097398",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Motichoor Laddoo 500 g",
+          "option": "Aggressive rebalance (donors keep 6 hours of cover)",
+          "action_cost_inr": 184.0,
+          "planned_net_benefit_inr": 96.0
+        }
+      ]
+    },
+    "scenario_result": {
+      "bau": {
+        "demand_units": 679728.6,
+        "lost_units": 76788.7,
+        "fill_rate_pct": 88.7,
+        "stockout_cost_inr": 7837333.1,
+        "lost_sales_inr": 13519674.8,
+        "waste_units": 1295.7,
+        "waste_cost_inr": 76246.7,
+        "action_cost_inr": 0.0,
+        "markdown_units": 0.0,
+        "markdown_cost_inr": 0.0,
+        "total_cost_inr": 7913579.8,
+        "total_cost_p10_p90_inr": [
+          7696036.4,
+          8191895.1
+        ],
+        "daily_fill_rate_pct": [
+          93.1,
+          94.5,
+          92.0,
+          87.1,
+          89.7,
+          87.3,
+          81.5
+        ],
+        "fill_by_city_pct": {
+          "Bengaluru": 88.2,
+          "Chennai": 90.0,
+          "Delhi": 88.3,
+          "Hyderabad": 88.1,
+          "Kolkata": 89.3,
+          "Mumbai": 89.0
+        },
+        "fill_by_category_pct": {
+          "bakery": 98.6,
+          "beverages": 99.6,
+          "dairy": 75.6,
+          "fresh_produce": 93.9,
+          "ice_cream": 99.6,
+          "personal_care": 99.6,
+          "snacks": 99.1,
+          "staples": 99.9,
+          "sweets_dry_fruits": 37.4,
+          "tea_coffee": 99.7
+        }
+      },
+      "sutra_replenishment_only": {
+        "fill_rate_pct": 91.2,
+        "total_cost_inr": 6652536.2,
+        "waste_cost_inr": 76246.7,
+        "stockout_cost_inr": 6576289.5
+      },
+      "with_sutra": {
+        "demand_units": 679728.6,
+        "lost_units": 60052.7,
+        "fill_rate_pct": 91.2,
+        "stockout_cost_inr": 6574466.4,
+        "lost_sales_inr": 11354084.1,
+        "waste_units": 1295.5,
+        "waste_cost_inr": 76198.7,
+        "action_cost_inr": 7599.0,
+        "markdown_units": 0.3,
+        "markdown_cost_inr": 48.1,
+        "total_cost_inr": 6658312.2,
+        "total_cost_p10_p90_inr": [
+          6318320.9,
+          6917365.7
+        ],
+        "daily_fill_rate_pct": [
+          93.1,
+          95.4,
+          91.9,
+          87.6,
+          93.9,
+          92.2,
+          86.0
+        ],
+        "fill_by_city_pct": {
+          "Bengaluru": 90.6,
+          "Chennai": 92.2,
+          "Delhi": 90.9,
+          "Hyderabad": 90.7,
+          "Kolkata": 92.3,
+          "Mumbai": 91.2
+        },
+        "fill_by_category_pct": {
+          "bakery": 99.1,
+          "beverages": 99.9,
+          "dairy": 81.3,
+          "fresh_produce": 95.6,
+          "ice_cream": 99.9,
+          "personal_care": 99.9,
+          "snacks": 99.9,
+          "staples": 100.0,
+          "sweets_dry_fruits": 44.5,
+          "tea_coffee": 100.0
+        }
+      },
+      "sutra_saving_inr": 1255267.6,
+      "sutra_saving_p10_p90_inr": [
+        1088499.1,
+        1406751.1
+      ],
+      "alerts": {
+        "stockout": 263,
+        "supplier_delay": 41,
+        "wastage": 96
+      },
+      "high_alerts": 11,
+      "alerts_actioned": 12,
+      "actions": [
+        {
+          "alert_id": "AL-3B6596C755",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Cow Milk 500 ml",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 2052.0,
+          "planned_net_benefit_inr": 1366.0
+        },
+        {
+          "alert_id": "AL-49A5003F08",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Gulab Jamun Tin 1 kg",
+          "option": "Aggressive rebalance (donors keep 6 hours of cover)",
+          "action_cost_inr": 184.0,
+          "planned_net_benefit_inr": 25.0
+        },
+        {
+          "alert_id": "AL-D6DBEA174F",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-NORTH",
+          "sku_name": "Medjool Dates 500 g",
+          "option": "Aggressive rebalance (donors keep 6 hours of cover)",
+          "action_cost_inr": 369.0,
+          "planned_net_benefit_inr": 991.0
+        },
+        {
+          "alert_id": "AL-A5E8A30AA1",
+          "alert_type": "stockout",
+          "location_id": "DS-DEL-05",
+          "sku_name": "Kaju Katli 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 3079.0,
+          "planned_net_benefit_inr": 863.0
+        },
+        {
+          "alert_id": "AL-9F71886099",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-NORTH",
+          "sku_name": "Motichoor Laddoo 500 g",
+          "option": "Aggressive rebalance (donors keep 6 hours of cover)",
+          "action_cost_inr": 183.0,
+          "planned_net_benefit_inr": 242.0
+        },
+        {
+          "alert_id": "AL-8961B5185D",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-NORTH",
+          "sku_name": "Gujiya 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 48.0,
+          "planned_net_benefit_inr": 12.0
+        },
+        {
+          "alert_id": "AL-3CAA5876A7",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Mishti Doi 400 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 485.0,
+          "planned_net_benefit_inr": 321.0
+        },
+        {
+          "alert_id": "AL-AF439EDF94",
+          "alert_type": "stockout",
+          "location_id": "DS-DEL-03",
+          "sku_name": "Kaju Katli 250 g",
+          "option": "Aggressive rebalance (donors keep 6 hours of cover)",
+          "action_cost_inr": 182.0,
+          "planned_net_benefit_inr": 142.0
+        },
+        {
+          "alert_id": "AL-D2A0609C39",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-NORTH",
+          "sku_name": "Cow Milk 500 ml",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 244.0,
+          "planned_net_benefit_inr": 314.0
+        },
+        {
+          "alert_id": "AL-D7CB7C89BD",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Mathura Peda 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 185.0,
+          "planned_net_benefit_inr": 123.0
+        },
+        {
+          "alert_id": "AL-0E62097398",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Motichoor Laddoo 500 g",
+          "option": "Aggressive rebalance (donors keep 6 hours of cover)",
+          "action_cost_inr": 184.0,
+          "planned_net_benefit_inr": 96.0
+        },
+        {
+          "alert_id": "AL-CE110D0101",
+          "alert_type": "wastage",
+          "location_id": "DS-DEL-01",
+          "sku_name": "Greek Yogurt 100 g",
+          "option": "Aggressive rebalance (donors keep 6 hours of cover)",
+          "action_cost_inr": 452.0,
+          "planned_net_benefit_inr": 2440.0
+        }
+      ]
+    },
+    "delta": {
+      "fill_rate_pp_bau": -0.1,
+      "fill_rate_pp_with_sutra": -0.1,
+      "shock_cost_inr": 71980.8,
+      "shock_cost_with_sutra_inr": 59642.6,
+      "sutra_saving_inr": 1255267.6,
+      "share_of_shock_absorbed_pct": 17.1
+    },
+    "seconds": 32.0
+  },
+  {
+    "scenario": "festival_perfect_storm",
+    "title": "Diwali surge +20% and Deccan 3 days late",
+    "as_of": "2025-10-12",
+    "horizon_days": 7,
+    "n_samples": 40,
+    "shocks": [
+      {
+        "type": "demand",
+        "pct": 20,
+        "categories": [
+          "sweets_dry_fruits",
+          "dairy"
+        ]
+      },
+      {
+        "type": "supplier_delay",
+        "supplier": "Deccan",
+        "days": 3
+      }
+    ],
+    "baseline": {
+      "bau": {
+        "demand_units": 681624.7,
+        "lost_units": 76074.4,
+        "fill_rate_pct": 88.8,
+        "stockout_cost_inr": 7795474.5,
+        "lost_sales_inr": 13445155.7,
+        "waste_units": 754.8,
+        "waste_cost_inr": 46124.5,
+        "action_cost_inr": 0.0,
+        "markdown_units": 0.0,
+        "markdown_cost_inr": 0.0,
+        "total_cost_inr": 7841599.1,
+        "total_cost_p10_p90_inr": [
+          7519673.9,
+          8036982.7
+        ],
+        "daily_fill_rate_pct": [
+          93.4,
+          94.7,
+          91.6,
+          86.8,
+          90.0,
+          87.6,
+          81.8
+        ],
+        "fill_by_city_pct": {
+          "Bengaluru": 88.3,
+          "Chennai": 90.1,
+          "Delhi": 88.7,
+          "Hyderabad": 88.2,
+          "Kolkata": 89.1,
+          "Mumbai": 89.1
+        },
+        "fill_by_category_pct": {
+          "bakery": 98.7,
+          "beverages": 99.6,
+          "dairy": 75.9,
+          "fresh_produce": 94.1,
+          "ice_cream": 99.6,
+          "personal_care": 99.6,
+          "snacks": 99.1,
+          "staples": 99.9,
+          "sweets_dry_fruits": 37.6,
+          "tea_coffee": 99.7
+        }
+      },
+      "sutra_replenishment_only": {
+        "fill_rate_pct": 91.2,
+        "total_cost_inr": 6593963.9,
+        "waste_cost_inr": 46124.5,
+        "stockout_cost_inr": 6547839.4
+      },
+      "with_sutra": {
+        "demand_units": 681624.7,
+        "lost_units": 59660.5,
+        "fill_rate_pct": 91.2,
+        "stockout_cost_inr": 6546199.0,
+        "lost_sales_inr": 11297647.6,
+        "waste_units": 754.6,
+        "waste_cost_inr": 46071.5,
+        "action_cost_inr": 6351.0,
+        "markdown_units": 0.3,
+        "markdown_cost_inr": 48.1,
+        "total_cost_inr": 6598669.6,
+        "total_cost_p10_p90_inr": [
+          6275530.7,
+          6911759.2
+        ],
+        "daily_fill_rate_pct": [
+          93.4,
+          95.5,
+          91.5,
+          87.3,
+          94.3,
+          92.4,
+          86.2
+        ],
+        "fill_by_city_pct": {
+          "Bengaluru": 90.7,
+          "Chennai": 92.2,
+          "Delhi": 91.1,
+          "Hyderabad": 90.7,
+          "Kolkata": 92.1,
+          "Mumbai": 91.3
+        },
+        "fill_by_category_pct": {
+          "bakery": 99.2,
+          "beverages": 100.0,
+          "dairy": 81.6,
+          "fresh_produce": 95.5,
+          "ice_cream": 100.0,
+          "personal_care": 99.9,
+          "snacks": 99.9,
+          "staples": 100.0,
+          "sweets_dry_fruits": 44.8,
+          "tea_coffee": 100.0
+        }
+      },
+      "sutra_saving_inr": 1242929.4,
+      "sutra_saving_p10_p90_inr": [
+        1073361.1,
+        1397098.2
+      ],
+      "alerts": {
+        "stockout": 260,
+        "supplier_delay": 41,
+        "wastage": 79
+      },
+      "high_alerts": 11,
+      "alerts_actioned": 7,
+      "actions": [
+        {
+          "alert_id": "AL-3B6596C755",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Cow Milk 500 ml",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 2052.0,
+          "planned_net_benefit_inr": 1366.0
+        },
+        {
+          "alert_id": "AL-49A5003F08",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Gulab Jamun Tin 1 kg",
+          "option": "Aggressive rebalance (donors keep 6 hours of cover)",
+          "action_cost_inr": 184.0,
+          "planned_net_benefit_inr": 25.0
+        },
+        {
+          "alert_id": "AL-C5E9057F29",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-NORTH",
+          "sku_name": "Kaju Katli 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 3261.0,
+          "planned_net_benefit_inr": 1098.0
+        },
+        {
+          "alert_id": "AL-8961B5185D",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-NORTH",
+          "sku_name": "Gujiya 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 48.0,
+          "planned_net_benefit_inr": 12.0
+        },
+        {
+          "alert_id": "AL-3CAA5876A7",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Mishti Doi 400 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 485.0,
+          "planned_net_benefit_inr": 321.0
+        },
+        {
+          "alert_id": "AL-D7CB7C89BD",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Mathura Peda 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 185.0,
+          "planned_net_benefit_inr": 123.0
+        },
+        {
+          "alert_id": "AL-0E62097398",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Motichoor Laddoo 500 g",
+          "option": "Aggressive rebalance (donors keep 6 hours of cover)",
+          "action_cost_inr": 184.0,
+          "planned_net_benefit_inr": 96.0
+        }
+      ]
+    },
+    "scenario_result": {
+      "bau": {
+        "demand_units": 726755.0,
+        "lost_units": 118889.0,
+        "fill_rate_pct": 83.6,
+        "stockout_cost_inr": 11630637.2,
+        "lost_sales_inr": 20014819.5,
+        "waste_units": 681.2,
+        "waste_cost_inr": 41152.4,
+        "action_cost_inr": 0.0,
+        "markdown_units": 0.0,
+        "markdown_cost_inr": 0.0,
+        "total_cost_inr": 11671789.6,
+        "total_cost_p10_p90_inr": [
+          11440760.5,
+          11875839.0
+        ],
+        "daily_fill_rate_pct": [
+          91.3,
+          85.5,
+          80.1,
+          78.3,
+          87.2,
+          85.2,
+          79.5
+        ],
+        "fill_by_city_pct": {
+          "Bengaluru": 83.1,
+          "Chennai": 85.0,
+          "Delhi": 83.3,
+          "Hyderabad": 83.0,
+          "Kolkata": 83.9,
+          "Mumbai": 84.0
+        },
+        "fill_by_category_pct": {
+          "bakery": 98.8,
+          "beverages": 99.6,
+          "dairy": 65.0,
+          "fresh_produce": 94.3,
+          "ice_cream": 99.6,
+          "personal_care": 99.6,
+          "snacks": 99.1,
+          "staples": 99.9,
+          "sweets_dry_fruits": 26.5,
+          "tea_coffee": 99.7
+        }
+      },
+      "sutra_replenishment_only": {
+        "fill_rate_pct": 85.8,
+        "total_cost_inr": 10947785.0,
+        "waste_cost_inr": 41152.4,
+        "stockout_cost_inr": 10906632.6
+      },
+      "with_sutra": {
+        "demand_units": 726755.0,
+        "lost_units": 102784.9,
+        "fill_rate_pct": 85.9,
+        "stockout_cost_inr": 10901527.3,
+        "lost_sales_inr": 18775685.0,
+        "waste_units": 681.2,
+        "waste_cost_inr": 41152.4,
+        "action_cost_inr": 196010.0,
+        "markdown_units": 0.0,
+        "markdown_cost_inr": 0.0,
+        "total_cost_inr": 11138689.7,
+        "total_cost_p10_p90_inr": [
+          10892881.0,
+          11341403.8
+        ],
+        "daily_fill_rate_pct": [
+          91.3,
+          91.5,
+          82.0,
+          80.3,
+          88.7,
+          88.9,
+          80.2
+        ],
+        "fill_by_city_pct": {
+          "Bengaluru": 85.0,
+          "Chennai": 87.1,
+          "Delhi": 85.7,
+          "Hyderabad": 85.1,
+          "Kolkata": 87.0,
+          "Mumbai": 86.1
+        },
+        "fill_by_category_pct": {
+          "bakery": 99.2,
+          "beverages": 99.9,
+          "dairy": 70.5,
+          "fresh_produce": 95.8,
+          "ice_cream": 99.9,
+          "personal_care": 99.9,
+          "snacks": 99.9,
+          "staples": 100.0,
+          "sweets_dry_fruits": 26.9,
+          "tea_coffee": 100.0
+        }
+      },
+      "sutra_saving_inr": 533099.8,
+      "sutra_saving_p10_p90_inr": [
+        461716.7,
+        656890.6
+      ],
+      "alerts": {
+        "stockout": 603,
+        "supplier_delay": 43,
+        "wastage": 72
+      },
+      "high_alerts": 13,
+      "alerts_actioned": 28,
+      "actions": [
+        {
+          "alert_id": "AL-253A36D570",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Full Cream Milk 1 L",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 15425.0,
+          "planned_net_benefit_inr": 38731.0
+        },
+        {
+          "alert_id": "AL-8BC8279803",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Sweet Lassi 200 ml",
+          "option": "Expedite the supplier PO and top up stores",
+          "action_cost_inr": 6576.0,
+          "planned_net_benefit_inr": 9302.0
+        },
+        {
+          "alert_id": "AL-64BEA709F4",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-NORTH",
+          "sku_name": "Sweet Lassi 200 ml",
+          "option": "Expedite the supplier PO and top up stores",
+          "action_cost_inr": 4495.0,
+          "planned_net_benefit_inr": 9290.0
+        },
+        {
+          "alert_id": "AL-71943EC718",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Kaju Katli 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 9785.0,
+          "planned_net_benefit_inr": 16831.0
+        },
+        {
+          "alert_id": "AL-9ACE72D58B",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-NORTH",
+          "sku_name": "Full Cream Milk 1 L",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 2358.0,
+          "planned_net_benefit_inr": 404.0
+        },
+        {
+          "alert_id": "AL-3B6596C755",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Cow Milk 500 ml",
+          "option": "Expedite the supplier PO and top up stores",
+          "action_cost_inr": 15416.0,
+          "planned_net_benefit_inr": 23522.0
+        },
+        {
+          "alert_id": "AL-49A5003F08",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Gulab Jamun Tin 1 kg",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 13533.0,
+          "planned_net_benefit_inr": 18304.0
+        },
+        {
+          "alert_id": "AL-B81596F547",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Sheer Khurma Kit 300 g",
+          "option": "Expedite the supplier PO and top up stores",
+          "action_cost_inr": 12449.0,
+          "planned_net_benefit_inr": 18417.0
+        },
+        {
+          "alert_id": "AL-96F9BABE61",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Soan Papdi 500 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 10247.0,
+          "planned_net_benefit_inr": 10957.0
+        },
+        {
+          "alert_id": "AL-CD66B2AE68",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Flavoured Milk 180 ml",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 11431.0,
+          "planned_net_benefit_inr": 7090.0
+        },
+        {
+          "alert_id": "AL-7CAC1C8465",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Medjool Dates 500 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 8335.0,
+          "planned_net_benefit_inr": 8280.0
+        },
+        {
+          "alert_id": "AL-D6DBEA174F",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-NORTH",
+          "sku_name": "Medjool Dates 500 g",
+          "option": "Expedite the supplier PO and top up stores",
+          "action_cost_inr": 5464.0,
+          "planned_net_benefit_inr": 7337.0
+        },
+        {
+          "alert_id": "AL-42902D694E",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Cashews W320 250 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 6798.0,
+          "planned_net_benefit_inr": 6168.0
+        },
+        {
+          "alert_id": "AL-3CAA5876A7",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-WEST",
+          "sku_name": "Mishti Doi 400 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 4765.0,
+          "planned_net_benefit_inr": 2693.0
+        },
+        {
+          "alert_id": "AL-9F71886099",
+          "alert_type": "supplier_delay",
+          "location_id": "WH-NORTH",
+          "sku_name": "Motichoor Laddoo 500 g",
+          "option": "Optimal combined plan",
+          "action_cost_inr": 2243.0,
+          "planned_net_benefit_inr": 333.0
+        }
+      ]
+    },
+    "delta": {
+      "fill_rate_pp_bau": -5.2,
+      "fill_rate_pp_with_sutra": -5.4,
+      "shock_cost_inr": 3830190.5,
+      "shock_cost_with_sutra_inr": 4540020.1,
+      "sutra_saving_inr": 533099.8,
+      "share_of_shock_absorbed_pct": -18.5
+    },
+    "seconds": 34.8
+  }
+]
