@@ -1,0 +1,42 @@
+# Sutra - trust-first supply-chain control tower
+# On Windows without GNU make, use: .\make.ps1 <target>
+
+ifeq ($(OS),Windows_NT)
+	PY := .venv/Scripts/python
+else
+	PY := .venv/bin/python
+endif
+PROFILE ?= full
+
+.PHONY: help setup data data-sample test lint format clean all
+
+help:  ## Show targets
+	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-14s %s\n", $$1, $$2}'
+
+setup:  ## Create venv and install dependencies
+	python -m venv .venv
+	$(PY) -m pip install --upgrade pip
+	$(PY) -m pip install -r requirements.txt
+	$(PY) -m pip install -e .
+
+data:  ## Phase 1: generate synthetic data (PROFILE=full|sample)
+	$(PY) -m sutra.data_gen.generate --profile $(PROFILE)
+
+data-sample:  ## Generate the small CI sample
+	$(PY) -m sutra.data_gen.generate --profile sample
+
+test:  ## Run pytest
+	$(PY) -m pytest
+
+lint:  ## Run ruff
+	$(PY) -m ruff check src tests app
+	$(PY) -m ruff format --check src tests app
+
+format:  ## Auto-format with ruff
+	$(PY) -m ruff check --fix src tests app
+	$(PY) -m ruff format src tests app
+
+clean:  ## Remove generated data and artifacts
+	rm -rf data/raw data/artifacts data/*.duckdb data/*.json dbt/target
+
+all: data test  ## Full pipeline end to end
