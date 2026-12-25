@@ -197,5 +197,5 @@
     }
   ],
   "narrative": "Scanned 6,461,643 rows across 1,471 batches. Raw data trust was 81.9/100; after remediation it is 97.5/100. In orders, 48,762 rows were auto-fixed (duplicates dropped, grams converted to kg) and 54,868 were quarantined for review. Most frequent issues: duplicate order (30,479), late arriving (24,383), negative quantity (18,288). Forecasts use only the cleaned data.",
-  "seconds": 89.5
+  "seconds": 91.0
 }

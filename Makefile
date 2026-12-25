@@ -8,7 +8,7 @@ else
 endif
 PROFILE ?= full
 
-.PHONY: help setup data data-sample dq pipeline train risk agent chat whatif docs test lint format clean all
+.PHONY: help setup data data-sample dq pipeline train risk agent chat whatif docs test lint format clean all ui api
 
 help:  ## Show targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-14s %s\n", $$1, $$2}'
@@ -62,5 +62,11 @@ format:  ## Auto-format with ruff
 
 clean:  ## Remove generated data and artifacts
 	rm -rf data/raw data/artifacts data/*.duckdb data/*.json dbt/target
+
+ui:  ## Phase 8: launch the Streamlit control-tower dashboard
+	$(PY) -m streamlit run app/dashboard.py
+
+api:  ## Phase 9: launch the FastAPI service
+	$(PY) -m uvicorn app.api:app --reload --host 127.0.0.1 --port 8000
 
 all: data dq pipeline train risk agent whatif test  ## Full pipeline end to end

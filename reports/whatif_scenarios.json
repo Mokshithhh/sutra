@@ -377,7 +377,7 @@
       "sutra_saving_inr": 2052864.5,
       "share_of_shock_absorbed_pct": 27.8
     },
-    "seconds": 28.7
+    "seconds": 4.7
   },
   {
     "scenario": "deccan_delay_3d",
@@ -626,14 +626,14 @@
         "demand_units": 681624.7,
         "lost_units": 76701.2,
         "fill_rate_pct": 88.7,
-        "stockout_cost_inr": 8272358.3,
-        "lost_sales_inr": 14256010.8,
+        "stockout_cost_inr": 8272357.8,
+        "lost_sales_inr": 14256010.0,
         "waste_units": 754.6,
         "waste_cost_inr": 46071.5,
         "action_cost_inr": 169220.9,
         "markdown_units": 0.3,
         "markdown_cost_inr": 48.1,
-        "total_cost_inr": 8487698.8,
+        "total_cost_inr": 8487698.3,
         "total_cost_p10_p90_inr": [
           8261439.6,
           8689123.5
@@ -668,7 +668,7 @@
           "tea_coffee": 100.0
         }
       },
-      "sutra_saving_inr": 248602.9,
+      "sutra_saving_inr": 248603.4,
       "sutra_saving_p10_p90_inr": [
         191348.4,
         293374.7
@@ -688,7 +688,7 @@
           "sku_name": "Full Cream Milk 1 L",
           "option": "Optimal combined plan",
           "action_cost_inr": 14075.0,
-          "planned_net_benefit_inr": 36583.0
+          "planned_net_benefit_inr": 36580.0
         },
         {
           "alert_id": "AL-64BEA709F4",
@@ -724,14 +724,14 @@
           "sku_name": "Kaju Katli 250 g",
           "option": "Optimal combined plan",
           "action_cost_inr": 11135.0,
-          "planned_net_benefit_inr": 13609.0
+          "planned_net_benefit_inr": 13608.0
         },
         {
           "alert_id": "AL-3B6596C755",
           "alert_type": "supplier_delay",
           "location_id": "WH-WEST",
           "sku_name": "Cow Milk 500 ml",
-          "option": "Optimal combined plan",
+          "option": "Expedite the supplier PO and top up stores",
           "action_cost_inr": 17216.0,
           "planned_net_benefit_inr": 13903.0
         },
@@ -760,7 +760,7 @@
           "sku_name": "Flavoured Milk 180 ml",
           "option": "Optimal combined plan",
           "action_cost_inr": 11880.0,
-          "planned_net_benefit_inr": 5243.0
+          "planned_net_benefit_inr": 5244.0
         },
         {
           "alert_id": "AL-49A5003F08",
@@ -787,23 +787,23 @@
           "sku_name": "Dry Fruit Gift Box 500 g",
           "option": "Optimal combined plan",
           "action_cost_inr": 5520.0,
-          "planned_net_benefit_inr": 2568.0
+          "planned_net_benefit_inr": 2573.0
         },
         {
           "alert_id": "AL-7CAC1C8465",
           "alert_type": "supplier_delay",
           "location_id": "WH-WEST",
           "sku_name": "Medjool Dates 500 g",
-          "option": "Expedite the supplier PO and top up stores",
+          "option": "Optimal combined plan",
           "action_cost_inr": 8335.0,
-          "planned_net_benefit_inr": 5953.0
+          "planned_net_benefit_inr": 5956.0
         },
         {
           "alert_id": "AL-C5E9057F29",
           "alert_type": "supplier_delay",
           "location_id": "WH-NORTH",
           "sku_name": "Kaju Katli 250 g",
-          "option": "Optimal combined plan",
+          "option": "Expedite the supplier PO and top up stores",
           "action_cost_inr": 4776.0,
           "planned_net_benefit_inr": 6480.0
         },
@@ -822,11 +822,11 @@
       "fill_rate_pp_bau": -1.4,
       "fill_rate_pp_with_sutra": -2.5,
       "shock_cost_inr": 894702.6,
-      "shock_cost_with_sutra_inr": 1889029.2,
-      "sutra_saving_inr": 248602.9,
+      "shock_cost_with_sutra_inr": 1889028.7,
+      "sutra_saving_inr": 248603.4,
       "share_of_shock_absorbed_pct": -111.1
     },
-    "seconds": 41.6
+    "seconds": 6.3
   },
   {
     "scenario": "mumbai_heatwave",
@@ -1228,7 +1228,7 @@
       "sutra_saving_inr": 1345690.7,
       "share_of_shock_absorbed_pct": 36.1
     },
-    "seconds": 37.6
+    "seconds": 5.5
   },
   {
     "scenario": "west_coldchain_failure",
@@ -1600,7 +1600,7 @@
       "sutra_saving_inr": 1245067.5,
       "share_of_shock_absorbed_pct": 7.2
     },
-    "seconds": 28.8
+    "seconds": 5.0
   },
   {
     "scenario": "delhi_store_closure",
@@ -2023,7 +2023,7 @@
       "sutra_saving_inr": 1255267.6,
       "share_of_shock_absorbed_pct": 17.1
     },
-    "seconds": 32.0
+    "seconds": 5.3
   },
   {
     "scenario": "festival_perfect_storm",
@@ -2294,7 +2294,7 @@
         ],
         "daily_fill_rate_pct": [
           91.3,
-          91.5,
+          91.4,
           82.0,
           80.3,
           88.7,
@@ -2303,11 +2303,11 @@
         ],
         "fill_by_city_pct": {
           "Bengaluru": 85.0,
-          "Chennai": 87.1,
+          "Chennai": 87.2,
           "Delhi": 85.7,
           "Hyderabad": 85.1,
           "Kolkata": 87.0,
-          "Mumbai": 86.1
+          "Mumbai": 86.0
         },
         "fill_by_category_pct": {
           "bakery": 99.2,
@@ -2340,9 +2340,9 @@
           "alert_type": "supplier_delay",
           "location_id": "WH-WEST",
           "sku_name": "Full Cream Milk 1 L",
-          "option": "Optimal combined plan",
+          "option": "Expedite the supplier PO and top up stores",
           "action_cost_inr": 15425.0,
-          "planned_net_benefit_inr": 38731.0
+          "planned_net_benefit_inr": 38732.0
         },
         {
           "alert_id": "AL-8BC8279803",
@@ -2351,14 +2351,14 @@
           "sku_name": "Sweet Lassi 200 ml",
           "option": "Expedite the supplier PO and top up stores",
           "action_cost_inr": 6576.0,
-          "planned_net_benefit_inr": 9302.0
+          "planned_net_benefit_inr": 9303.0
         },
         {
           "alert_id": "AL-64BEA709F4",
           "alert_type": "supplier_delay",
           "location_id": "WH-NORTH",
           "sku_name": "Sweet Lassi 200 ml",
-          "option": "Expedite the supplier PO and top up stores",
+          "option": "Optimal combined plan",
           "action_cost_inr": 4495.0,
           "planned_net_benefit_inr": 9290.0
         },
@@ -2369,7 +2369,7 @@
           "sku_name": "Kaju Katli 250 g",
           "option": "Optimal combined plan",
           "action_cost_inr": 9785.0,
-          "planned_net_benefit_inr": 16831.0
+          "planned_net_benefit_inr": 16857.0
         },
         {
           "alert_id": "AL-9ACE72D58B",
@@ -2385,9 +2385,9 @@
           "alert_type": "supplier_delay",
           "location_id": "WH-WEST",
           "sku_name": "Cow Milk 500 ml",
-          "option": "Expedite the supplier PO and top up stores",
+          "option": "Optimal combined plan",
           "action_cost_inr": 15416.0,
-          "planned_net_benefit_inr": 23522.0
+          "planned_net_benefit_inr": 23521.0
         },
         {
           "alert_id": "AL-49A5003F08",
@@ -2403,9 +2403,9 @@
           "alert_type": "supplier_delay",
           "location_id": "WH-WEST",
           "sku_name": "Sheer Khurma Kit 300 g",
-          "option": "Expedite the supplier PO and top up stores",
+          "option": "Optimal combined plan",
           "action_cost_inr": 12449.0,
-          "planned_net_benefit_inr": 18417.0
+          "planned_net_benefit_inr": 18413.0
         },
         {
           "alert_id": "AL-96F9BABE61",
@@ -2414,7 +2414,7 @@
           "sku_name": "Soan Papdi 500 g",
           "option": "Optimal combined plan",
           "action_cost_inr": 10247.0,
-          "planned_net_benefit_inr": 10957.0
+          "planned_net_benefit_inr": 10962.0
         },
         {
           "alert_id": "AL-CD66B2AE68",
@@ -2432,7 +2432,7 @@
           "sku_name": "Medjool Dates 500 g",
           "option": "Optimal combined plan",
           "action_cost_inr": 8335.0,
-          "planned_net_benefit_inr": 8280.0
+          "planned_net_benefit_inr": 8294.0
         },
         {
           "alert_id": "AL-D6DBEA174F",
@@ -2457,7 +2457,7 @@
           "alert_type": "supplier_delay",
           "location_id": "WH-WEST",
           "sku_name": "Mishti Doi 400 g",
-          "option": "Optimal combined plan",
+          "option": "Expedite the supplier PO and top up stores",
           "action_cost_inr": 4765.0,
           "planned_net_benefit_inr": 2693.0
         },
@@ -2480,6 +2480,6 @@
       "sutra_saving_inr": 533099.8,
       "share_of_shock_absorbed_pct": -18.5
     },
-    "seconds": 34.8
+    "seconds": 6.3
   }
 ]

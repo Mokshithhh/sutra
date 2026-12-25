@@ -20,7 +20,19 @@ function Invoke-Step([string]$Name, [scriptblock]$Block) {
 }
 
 $targets = [ordered]@{
-    setup       = { Invoke-Step "setup" { python -m venv .venv; & $Py -m pip install --upgrade pip; & $Py -m pip install -r requirements.txt; & $Py -m pip install -e . } }
+    setup       = { Invoke-Step "setup" {
+        Remove-Item -Recurse -Force .venv -ErrorAction SilentlyContinue
+        if (Get-Command uv -ErrorAction SilentlyContinue) {
+            uv python install 3.11
+            uv venv --python 3.11 .venv
+        } elseif (Get-Command py -ErrorAction SilentlyContinue) {
+            py -3.11 -m venv .venv
+        } else {
+            throw "Python 3.11 is required. Install it and ensure 'uv' or 'py' is available."
+        }
+        uv pip install --python $Py -r requirements.txt
+        uv pip install --python $Py -e .
+    } }
     data        = { Invoke-Step "data" { & $Py -m sutra.data_gen.generate --profile $DataProfile } }
     "data-sample" = { Invoke-Step "data-sample" { & $Py -m sutra.data_gen.generate --profile sample } }
     dq          = { Invoke-Step "dq" { & $Py -m sutra.dq.run } }
@@ -32,6 +44,8 @@ $targets = [ordered]@{
     test        = { Invoke-Step "test" { & $Py -m pytest } }
     lint        = { Invoke-Step "lint" { & $Py -m ruff check src tests app; & $Py -m ruff format --check src tests app } }
     format      = { Invoke-Step "format" { & $Py -m ruff check --fix src tests app; & $Py -m ruff format src tests app } }
+    ui          = { Invoke-Step "ui" { & $Py -m streamlit run app/dashboard.py } }
+    api         = { Invoke-Step "api" { & $Py -m uvicorn app.api:app --reload --host 127.0.0.1 --port 8000 } }
     all         = { & $targets["data"]; & $targets["dq"]; & $targets["pipeline"]; & $targets["train"]; & $targets["risk"]; & $targets["agent"]; & $targets["whatif"]; & $targets["test"] }
 }
 
