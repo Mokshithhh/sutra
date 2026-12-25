@@ -41,3 +41,6 @@ plotly>=5.20
 # Dev
 pytest>=8
 ruff>=0.5
+
+# Install the Sutra src-layout package itself
+-e .

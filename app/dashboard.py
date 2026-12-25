@@ -40,7 +40,7 @@ with left:
     if types:
         st.plotly_chart(
             px.pie(names=list(types), values=list(types.values()), hole=0.45),
-            use_container_width=True,
+            width="stretch",
         )
     else:
         st.info("Run `make risk` to generate the risk summary.")
@@ -54,9 +54,7 @@ with right:
             saving = baseline.get("sutra_saving_inr") if isinstance(baseline, dict) else None
             rows.append({"scenario": scenario["scenario"], "saving": saving or 0})
         if rows:
-            st.plotly_chart(
-                px.bar(pd.DataFrame(rows), x="scenario", y="saving"), use_container_width=True
-            )
+            st.plotly_chart(px.bar(pd.DataFrame(rows), x="scenario", y="saving"), width="stretch")
     else:
         st.info("Run `make whatif` to generate scenario results.")
 
@@ -83,7 +81,7 @@ if alerts:
                 "SKU": payload.get("sku_name"),
             }
         )
-    st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+    st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
 else:
     st.info("Run `make agent` to load alerts into the approval store.")
 
@@ -96,6 +94,6 @@ if question:
         result = ask(question)
         st.write(result["answer"])
         if result.get("rows"):
-            st.dataframe(pd.DataFrame(result["rows"]), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame(result["rows"]), width="stretch", hide_index=True)
     except Exception as exc:
         st.error(f"The query could not be answered: {exc}")
