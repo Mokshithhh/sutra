@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import os
+from pathlib import Path
 
 import pandas as pd
 import plotly.express as px
@@ -11,6 +13,12 @@ import streamlit as st
 from sutra.agent.chat import ask
 from sutra.paths import REPORTS_DIR
 from sutra.store.db import Store
+
+_PROJECT_ROOT = Path(__file__).resolve().parents[1]
+_FULL_WAREHOUSE = _PROJECT_ROOT / "data" / "sutra.duckdb"
+_SAMPLE_WAREHOUSE = _PROJECT_ROOT / "data" / "demo" / "sutra.duckdb"
+if not _FULL_WAREHOUSE.exists() and _SAMPLE_WAREHOUSE.exists():
+    os.environ["SUTRA_DATA_DIR"] = str(_PROJECT_ROOT / "data" / "demo")
 
 
 @st.cache_data(ttl=30)
